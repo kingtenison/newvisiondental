@@ -12,9 +12,9 @@ const config: Config = {
         xs: '480px',
       },
       fontFamily: {
-        sans: ['Codec Warm Trial', 'Plus Jakarta Sans', 'sans-serif'],
-        heading: ['Nexa', 'Nunito', 'sans-serif'],
-        body: ['Codec Warm Trial', 'Plus Jakarta Sans', 'sans-serif'],
+        sans: ['Anek Latin', 'Plus Jakarta Sans', 'sans-serif'],
+        heading: ['Urbanist', 'Nunito', 'sans-serif'],
+        body: ['Anek Latin', 'Plus Jakarta Sans', 'sans-serif'],
       },
     },
   },

@@ -1,45 +1,12 @@
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@200;300;400;500;600;700;800&family=Nunito:wght@400;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Anek+Latin:wght@200;300;400;500;600;700;800&family=Urbanist:wght@200;300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@200;300;400;500;600;700;800&family=Nunito:wght@400;600;700;800&display=swap');
 
-/* NEXA FONT DEFINITIONS */
+/* URBANIST NUMBERS DEFINITION (digits-only override used in button font stack) */
 @font-face {
-    font-family: 'Nexa';
+    font-family: 'UrbanistNumbers';
     font-style: normal;
-    font-weight: 700;
-    src: local('Nexa'), url('https://fonts.cdnfonts.com/s/16221/NexaBold.woff') format('woff');
-}
-@font-face {
-    font-family: 'Nexa';
-    font-style: normal;
-    font-weight: 400;
-    src: local('Nexa'), url('https://fonts.cdnfonts.com/s/16221/NexaLight.woff') format('woff');
-}
-
-/* SPECIFIC NEXA DEFINITION FOR NUMBERS ONLY (to be used in body stack) */
-@font-face {
-    font-family: 'NexaNumbers';
-    font-style: normal;
-    src: local('Nexa'), url('https://fonts.cdnfonts.com/s/16221/NexaBold.woff') format('woff');
+    font-weight: 500;
+    src: url('https://fonts.gstatic.com/s/urbanist/v18/L0xjDF02iFML4hGCyOCpRdycFsGxSrqD-R4fFg.ttf') format('truetype');
     unicode-range: U+0030-0039; /* Matches digits 0-9 */
-}
-
-/* CODEC WARM FONT DEFINITIONS (Excluding Italics) */
-@font-face {
-    font-family: 'Codec Warm Trial';
-    font-style: normal;
-    font-weight: 250;
-    src: local('Codec Warm Trial'), url('https://fonts.cdnfonts.com/s/14896/Codec-Warm-ExtraLight-trial.woff') format('woff');
-}
-@font-face {
-    font-family: 'Codec Warm Trial';
-    font-style: normal;
-    font-weight: 400;
-    src: local('Codec Warm Trial'), url('https://fonts.cdnfonts.com/s/14896/Codec-Warm-Regular-trial.woff') format('woff');
-}
-@font-face {
-    font-family: 'Codec Warm Trial';
-    font-style: normal;
-    font-weight: 700;
-    src: local('Codec Warm Trial'), url('https://fonts.cdnfonts.com/s/14896/Codec-Warm-Bold-trial.woff') format('woff');
 }
 
 @tailwind base;
@@ -54,10 +21,16 @@
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Nexa font for @ symbols */
+/* Soften heavy Tailwind font utilities site-wide for a lighter overall look */
+.font-black { font-weight: 700 !important; }
+.font-extrabold { font-weight: 600 !important; }
+.font-bold { font-weight: 600 !important; }
+.font-semibold { font-weight: 500 !important; }
+
+/* Urbanist font for @ symbols */
 .at-symbol {
-  font-family: 'Nexa', sans-serif;
-  font-weight: 700;
+  font-family: 'Urbanist', sans-serif;
+  font-weight: 600;
 }
 
 /* Force all gray text to pure black site-wide */
@@ -100,8 +73,8 @@ html, body {
 }
 
 body {
-  /* Nexa for all text, NexaNumbers to intercept digits 0-9 */
-  font-family: 'Nexa', 'NexaNumbers', 'Codec Warm Trial', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  /* Urbanist for all text, UrbanistNumbers to intercept digits 0-9; Anek Latin as fallback */
+  font-family: 'Urbanist', 'UrbanistNumbers', 'Anek Latin', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
   font-size: 16px;
   line-height: 1.6;
   color: var(--foreground);
@@ -109,9 +82,9 @@ body {
 
 /* Typography */
 h1, h2, h3, h4, h5, h6 {
-  font-family: 'Nexa', 'Nunito', sans-serif;
+  font-family: 'Urbanist', 'Nunito', sans-serif;
   line-height: 1.2;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 /* Global Button & UI Font Weights */
@@ -120,7 +93,7 @@ button,
 .btn-gold, 
 .btn-golden-shine,
 [role="button"] {
-  font-family: 'NexaNumbers', 'Nexa', 'Plus Jakarta Sans', sans-serif !important;
+  font-family: 'UrbanistNumbers', 'Urbanist', 'Plus Jakarta Sans', sans-serif !important;
   font-weight: 250 !important;
 }
 
@@ -166,8 +139,8 @@ html {
 
 /* Gold Button Styles - Pure Metallic Gold */
 .btn-gold {
-  @apply relative overflow-hidden text-white font-bold transition-all duration-300;
-  font-weight: 700 !important;
+  @apply relative overflow-hidden text-white transition-all duration-300;
+  font-weight: 600 !important;
   background: linear-gradient(
     160deg,
     #8B6914 0%,
@@ -300,7 +273,7 @@ html {
 /* Golden Button Shine - Pure Metallic Gold */
 .btn-golden-shine {
   color: #1a0a00;
-  font-weight: 700 !important;
+  font-weight: 600 !important;
   letter-spacing: 0.02em;
   position: relative;
   overflow: hidden;
