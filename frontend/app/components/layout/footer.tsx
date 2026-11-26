@@ -193,7 +193,7 @@ export function Footer() {
                 <li key={link.name} className="py-2">
                   <Link 
                     href={link.href}
-                    className="text-white/50 hover:text-[#00C8E8] transition-colors text-xs lg:text-sm flex items-center gap-1.5 group"
+                    className="text-white/60 hover:text-[#00C8E8] transition-colors text-xs lg:text-sm flex items-center gap-1.5 group min-h-[44px] py-1 -my-1"
                   >
                     <ArrowRight className="w-2 h-2 opacity-0 group-hover:opacity-100 text-[#00C8E8] transition-opacity shrink-0" />
                     <span className="leading-snug">{link.name}</span>
@@ -211,7 +211,7 @@ export function Footer() {
                 <li key={link.name} className="py-2">
                   <Link 
                     href={link.href}
-                    className="text-white/50 hover:text-[#00C8E8] transition-colors text-xs lg:text-sm flex items-center gap-1.5 group"
+                    className="text-white/60 hover:text-[#00C8E8] transition-colors text-xs lg:text-sm flex items-center gap-1.5 group min-h-[44px] py-1 -my-1"
                   >
                     <ArrowRight className="w-2 h-2 opacity-0 group-hover:opacity-100 text-[#00C8E8] transition-opacity shrink-0" />
                     <span className="leading-snug">{link.name}</span>
@@ -229,7 +229,7 @@ export function Footer() {
                 <li key={link.name} className="py-2">
                   <Link 
                     href={link.href}
-                    className="text-white/50 hover:text-[#00C8E8] transition-colors text-xs lg:text-sm flex items-center gap-1.5 group"
+                    className="text-white/60 hover:text-[#00C8E8] transition-colors text-xs lg:text-sm flex items-center gap-1.5 group min-h-[44px] py-1 -my-1"
                   >
                     <ArrowRight className="w-2 h-2 opacity-0 group-hover:opacity-100 text-[#00C8E8] transition-opacity shrink-0" />
                     {link.name}
@@ -247,7 +247,7 @@ export function Footer() {
                 <li key={link.name} className="py-2">
                   <Link 
                     href={link.href}
-                    className="text-white/50 hover:text-[#00C8E8] transition-colors text-xs lg:text-sm flex items-center gap-1.5 group"
+                    className="text-white/60 hover:text-[#00C8E8] transition-colors text-xs lg:text-sm flex items-center gap-1.5 group min-h-[44px] py-1 -my-1"
                   >
                     <MapPin className="w-3 h-3 text-[#00C8E8]/60 group-hover:text-[#00C8E8] transition-colors shrink-0" />
                     <span>{link.name}</span>
@@ -272,7 +272,7 @@ export function Footer() {
                 <li key={link.name} className="py-2">
                   <Link 
                     href={link.href}
-                    className="text-white/50 hover:text-[#00C8E8] transition-colors text-xs lg:text-sm flex items-center gap-1.5 group"
+                    className="text-white/60 hover:text-[#00C8E8] transition-colors text-xs lg:text-sm flex items-center gap-1.5 group min-h-[44px] py-1 -my-1"
                   >
                     <ArrowRight className="w-2 h-2 opacity-0 group-hover:opacity-100 text-[#00C8E8] transition-opacity shrink-0" />
                     {link.name}
@@ -290,7 +290,7 @@ export function Footer() {
                 <li key={link.name} className="py-2">
                   <Link 
                     href={link.href}
-                    className="text-white/50 hover:text-[#00C8E8] transition-colors text-xs lg:text-sm flex items-center gap-1.5 group"
+                    className="text-white/60 hover:text-[#00C8E8] transition-colors text-xs lg:text-sm flex items-center gap-1.5 group min-h-[44px] py-1 -my-1"
                   >
                     <ArrowRight className="w-2 h-2 opacity-0 group-hover:opacity-100 text-[#00C8E8] transition-opacity shrink-0" />
                     {link.name}

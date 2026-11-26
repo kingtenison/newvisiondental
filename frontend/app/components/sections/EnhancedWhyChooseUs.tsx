@@ -172,7 +172,7 @@ export default function EnhancedWhyChooseUs() {
                 className="group relative flex flex-col p-4 sm:p-6 lg:p-8 rounded-2xl sm:rounded-3xl bg-white/[0.03] border border-white/10 transition-all duration-500 hover:bg-white/[0.06] hover:border-[#00C8E8]/30 overflow-hidden"
               >
                 {/* Number Background */}
-                <span className="absolute -top-2 -right-1 sm:-top-4 sm:-right-2 text-4xl sm:text-7xl lg:text-8xl font-black text-white/[0.03] group-hover:text-[#00C8E8]/10 transition-colors duration-500 pointer-events-none font-heading">
+                <span aria-hidden="true" className="absolute -top-2 -right-1 sm:-top-4 sm:-right-2 text-4xl sm:text-7xl lg:text-8xl font-black text-white/[0.03] group-hover:text-[#00C8E8]/10 transition-colors duration-500 pointer-events-none font-heading">
                   {feature.number}
                 </span>
 
@@ -183,9 +183,9 @@ export default function EnhancedWhyChooseUs() {
                 
                 {/* Content */}
                 <div className="relative z-10 flex-1">
-                  <h4 className="text-xs sm:text-xl lg:text-2xl font-bold text-white mb-1.5 sm:mb-3 group-hover:text-[#00C8E8] transition-colors duration-300 leading-tight">
+                  <h3 className="text-xs sm:text-xl lg:text-2xl font-bold text-white mb-1.5 sm:mb-3 group-hover:text-[#00C8E8] transition-colors duration-300 leading-tight">
                     {feature.title}
-                  </h4>
+                  </h3>
                   <p className="text-white/50 text-xs sm:text-sm lg:text-base leading-tight sm:leading-relaxed group-hover:text-white/70 transition-colors duration-300 line-clamp-4">
                     {feature.description}
                   </p>
