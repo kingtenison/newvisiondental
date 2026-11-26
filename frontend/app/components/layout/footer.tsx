@@ -190,10 +190,10 @@ export function Footer() {
             <h3 className="text-white font-semibold text-xs lg:text-sm tracking-wider uppercase mb-3">Services</h3>
             <ul className="space-y-1 lg:space-y-1.5">
               {footerLinks.services.slice(0, 8).map((link) => (
-                <li key={link.name} className="py-2">
+                <li key={link.name} className="py-1">
                   <Link 
                     href={link.href}
-                    className="text-white/60 hover:text-[#00C8E8] transition-colors text-xs lg:text-sm flex items-center gap-1.5 group min-h-[44px] py-1 -my-1"
+                    className="text-white/60 hover:text-[#00C8E8] transition-colors text-xs lg:text-sm flex items-center gap-1.5 group relative after:absolute after:inset-x-0 after:-inset-y-2 after:content-['']"
                   >
                     <ArrowRight className="w-2 h-2 opacity-0 group-hover:opacity-100 text-[#00C8E8] transition-opacity shrink-0" />
                     <span className="leading-snug">{link.name}</span>
@@ -208,10 +208,10 @@ export function Footer() {
             <h3 className="text-white font-semibold text-xs lg:text-sm tracking-wider uppercase mb-3 hidden sm:block">&nbsp;</h3>
             <ul className="space-y-1 lg:space-y-1.5">
               {footerLinks.services.slice(8).map((link) => (
-                <li key={link.name} className="py-2">
+                <li key={link.name} className="py-1">
                   <Link 
                     href={link.href}
-                    className="text-white/60 hover:text-[#00C8E8] transition-colors text-xs lg:text-sm flex items-center gap-1.5 group min-h-[44px] py-1 -my-1"
+                    className="text-white/60 hover:text-[#00C8E8] transition-colors text-xs lg:text-sm flex items-center gap-1.5 group relative after:absolute after:inset-x-0 after:-inset-y-2 after:content-['']"
                   >
                     <ArrowRight className="w-2 h-2 opacity-0 group-hover:opacity-100 text-[#00C8E8] transition-opacity shrink-0" />
                     <span className="leading-snug">{link.name}</span>
@@ -226,10 +226,10 @@ export function Footer() {
             <h3 className="text-white font-semibold text-xs lg:text-sm tracking-wider uppercase mb-3">Company</h3>
             <ul className="space-y-1 lg:space-y-1.5">
               {footerLinks.company.map((link) => (
-                <li key={link.name} className="py-2">
+                <li key={link.name} className="py-1">
                   <Link 
                     href={link.href}
-                    className="text-white/60 hover:text-[#00C8E8] transition-colors text-xs lg:text-sm flex items-center gap-1.5 group min-h-[44px] py-1 -my-1"
+                    className="text-white/60 hover:text-[#00C8E8] transition-colors text-xs lg:text-sm flex items-center gap-1.5 group relative after:absolute after:inset-x-0 after:-inset-y-2 after:content-['']"
                   >
                     <ArrowRight className="w-2 h-2 opacity-0 group-hover:opacity-100 text-[#00C8E8] transition-opacity shrink-0" />
                     {link.name}
@@ -244,10 +244,10 @@ export function Footer() {
             <h3 className="text-white font-semibold text-xs lg:text-sm tracking-wider uppercase mb-3">Locations</h3>
             <ul className="space-y-1 lg:space-y-1.5">
               {footerLinks.locations.map((link) => (
-                <li key={link.name} className="py-2">
+                <li key={link.name} className="py-1">
                   <Link 
                     href={link.href}
-                    className="text-white/60 hover:text-[#00C8E8] transition-colors text-xs lg:text-sm flex items-center gap-1.5 group min-h-[44px] py-1 -my-1"
+                    className="text-white/60 hover:text-[#00C8E8] transition-colors text-xs lg:text-sm flex items-center gap-1.5 group relative after:absolute after:inset-x-0 after:-inset-y-2 after:content-['']"
                   >
                     <MapPin className="w-3 h-3 text-[#00C8E8]/60 group-hover:text-[#00C8E8] transition-colors shrink-0" />
                     <span>{link.name}</span>
@@ -269,10 +269,10 @@ export function Footer() {
             <h3 className="text-white font-semibold text-xs lg:text-sm tracking-wider uppercase mb-3">Sitemap</h3>
             <ul className="space-y-1 lg:space-y-1.5">
               {footerLinks.sitemap.slice(0, 6).map((link) => (
-                <li key={link.name} className="py-2">
+                <li key={link.name} className="py-1">
                   <Link 
                     href={link.href}
-                    className="text-white/60 hover:text-[#00C8E8] transition-colors text-xs lg:text-sm flex items-center gap-1.5 group min-h-[44px] py-1 -my-1"
+                    className="text-white/60 hover:text-[#00C8E8] transition-colors text-xs lg:text-sm flex items-center gap-1.5 group relative after:absolute after:inset-x-0 after:-inset-y-2 after:content-['']"
                   >
                     <ArrowRight className="w-2 h-2 opacity-0 group-hover:opacity-100 text-[#00C8E8] transition-opacity shrink-0" />
                     {link.name}
@@ -287,10 +287,10 @@ export function Footer() {
             <h3 className="text-white font-semibold text-xs lg:text-sm tracking-wider uppercase mb-3 hidden sm:block">&nbsp;</h3>
             <ul className="space-y-1 lg:space-y-1.5">
               {footerLinks.sitemap.slice(6).map((link) => (
-                <li key={link.name} className="py-2">
+                <li key={link.name} className="py-1">
                   <Link 
                     href={link.href}
-                    className="text-white/60 hover:text-[#00C8E8] transition-colors text-xs lg:text-sm flex items-center gap-1.5 group min-h-[44px] py-1 -my-1"
+                    className="text-white/60 hover:text-[#00C8E8] transition-colors text-xs lg:text-sm flex items-center gap-1.5 group relative after:absolute after:inset-x-0 after:-inset-y-2 after:content-['']"
                   >
                     <ArrowRight className="w-2 h-2 opacity-0 group-hover:opacity-100 text-[#00C8E8] transition-opacity shrink-0" />
                     {link.name}
