@@ -437,7 +437,7 @@ export function Header() {
                   <div className="w-12 h-12 rounded-full btn-golden-shine flex items-center justify-center shadow-lg shadow-[#E8B830]/30 mb-0.5">
                     <Icon className="w-5 h-5" />
                   </div>
-                  <span className="text-[11px] font-semibold text-[#F5D77A]">{item.label}</span>
+                  <span className="text-[11px] font-semibold text-[#8A6D1F]">{item.label}</span>
                 </a>
               )
             }
