@@ -396,7 +396,7 @@ export function Header() {
                           {/* Log in - Elegant Ghost Button */}
                           <Link
                             href="/login"
-                            className="px-5 py-2.5 text-white text-sm font-medium rounded-full hover:bg-white/10 transition-all duration-300 border border-white/20 hover:border-white/40"
+                            className="px-5 py-2.5 text-white text-sm font-medium rounded-full bg-[#0D2A60] hover:bg-[#071b3d] transition-all duration-300 border border-white/20 hover:border-white/40"
                           >
                             Log in
                           </Link>
