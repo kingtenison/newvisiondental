@@ -254,7 +254,7 @@ export function Footer() {
                   </Link>
                   <a 
                     href={`tel:+233${link.phone}`}
-                    className="text-white/40 hover:text-[#00C8E8] transition-colors text-xs flex items-center gap-1.5 ml-[18px] py-2"
+                    className="text-white/40 hover:text-[#00C8E8] transition-colors text-xs flex items-center gap-1.5 ml-[18px] py-2 mt-1"
                   >
                     <Phone className="w-2.5 h-2.5 shrink-0" />
                     {link.phone}
