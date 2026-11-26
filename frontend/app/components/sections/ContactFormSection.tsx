@@ -209,10 +209,12 @@ export default function ContactFormSection() {
                   </div>
                   
                   <div>
-                    <label className="block text-xs sm:text-sm font-semibold text-gray-700 mb-2 tracking-wide">
+                    <label htmlFor="contact-service" className="block text-xs sm:text-sm font-semibold text-gray-700 mb-2 tracking-wide">
                       Service Needed
                     </label>
                     <select
+                      id="contact-service"
+                      aria-label="Service needed"
                       value={formData.service}
                       onChange={(e) => setFormData({ ...formData, service: e.target.value })}
                       className="w-full px-4 py-3 sm:py-4 rounded-lg border border-gray-200 bg-gray-50 text-gray-900 text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-[#E8B830]/30 focus:border-[#E8B830] transition-all"
@@ -266,7 +268,7 @@ export default function ContactFormSection() {
                       <Phone className="w-4 h-4" />
                       <span className="text-sm">+233 55 949 7906</span>
                     </a>
-                     <a href="mailto:info@newvisiondental.com" className="flex items-center gap-2 text-gray-600 hover:text-[#E8B830] transition-colors">
+                     <a href="mailto:newvisiondentalclinic@gmail.com" className="flex items-center gap-2 text-gray-600 hover:text-[#E8B830] transition-colors">
                        <Mail className="w-4 h-4" />
                        <span className="text-sm">info<span className="at-symbol">@</span>newvisiondental.com</span>
                      </a>

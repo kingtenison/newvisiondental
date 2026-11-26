@@ -150,7 +150,7 @@ export function Footer() {
 
             {/* Social Links */}
             <div className="mb-4">
-              <h4 className="text-white font-bold text-xs sm:text-sm tracking-wider uppercase mb-3">Our Socials</h4>
+              <h3 className="text-white font-bold text-xs sm:text-sm tracking-wider uppercase mb-3">Our Socials</h3>
               <div className="flex items-center gap-2">
               {socialLinks.map((social) => (
                 <motion.a
@@ -187,10 +187,10 @@ export function Footer() {
 
           {/* 2. Services */}
           <div className="col-span-1">
-            <h4 className="text-white font-semibold text-xs lg:text-sm tracking-wider uppercase mb-3">Services</h4>
+            <h3 className="text-white font-semibold text-xs lg:text-sm tracking-wider uppercase mb-3">Services</h3>
             <ul className="space-y-1 lg:space-y-1.5">
               {footerLinks.services.slice(0, 8).map((link) => (
-                <li key={link.name} className="py-1">
+                <li key={link.name} className="py-2">
                   <Link 
                     href={link.href}
                     className="text-white/50 hover:text-[#00C8E8] transition-colors text-xs lg:text-sm flex items-center gap-1.5 group"
@@ -205,10 +205,10 @@ export function Footer() {
 
           {/* 3. Services (cont) */}
           <div className="col-span-1">
-            <h4 className="text-white font-semibold text-xs lg:text-sm tracking-wider uppercase mb-3 hidden sm:block">&nbsp;</h4>
+            <h3 className="text-white font-semibold text-xs lg:text-sm tracking-wider uppercase mb-3 hidden sm:block">&nbsp;</h3>
             <ul className="space-y-1 lg:space-y-1.5">
               {footerLinks.services.slice(8).map((link) => (
-                <li key={link.name} className="py-1">
+                <li key={link.name} className="py-2">
                   <Link 
                     href={link.href}
                     className="text-white/50 hover:text-[#00C8E8] transition-colors text-xs lg:text-sm flex items-center gap-1.5 group"
@@ -223,10 +223,10 @@ export function Footer() {
 
           {/* 4. Company */}
           <div className="col-span-1">
-            <h4 className="text-white font-semibold text-xs lg:text-sm tracking-wider uppercase mb-3">Company</h4>
+            <h3 className="text-white font-semibold text-xs lg:text-sm tracking-wider uppercase mb-3">Company</h3>
             <ul className="space-y-1 lg:space-y-1.5">
               {footerLinks.company.map((link) => (
-                <li key={link.name} className="py-1">
+                <li key={link.name} className="py-2">
                   <Link 
                     href={link.href}
                     className="text-white/50 hover:text-[#00C8E8] transition-colors text-xs lg:text-sm flex items-center gap-1.5 group"
@@ -241,10 +241,10 @@ export function Footer() {
 
           {/* 5. Locations */}
           <div className="col-span-1">
-            <h4 className="text-white font-semibold text-xs lg:text-sm tracking-wider uppercase mb-3">Locations</h4>
+            <h3 className="text-white font-semibold text-xs lg:text-sm tracking-wider uppercase mb-3">Locations</h3>
             <ul className="space-y-1 lg:space-y-1.5">
               {footerLinks.locations.map((link) => (
-                <li key={link.name} className="py-1">
+                <li key={link.name} className="py-2">
                   <Link 
                     href={link.href}
                     className="text-white/50 hover:text-[#00C8E8] transition-colors text-xs lg:text-sm flex items-center gap-1.5 group"
@@ -266,10 +266,10 @@ export function Footer() {
 
           {/* 6. Sitemap */}
           <div className="col-span-1">
-            <h4 className="text-white font-semibold text-xs lg:text-sm tracking-wider uppercase mb-3">Sitemap</h4>
+            <h3 className="text-white font-semibold text-xs lg:text-sm tracking-wider uppercase mb-3">Sitemap</h3>
             <ul className="space-y-1 lg:space-y-1.5">
               {footerLinks.sitemap.slice(0, 6).map((link) => (
-                <li key={link.name} className="py-1">
+                <li key={link.name} className="py-2">
                   <Link 
                     href={link.href}
                     className="text-white/50 hover:text-[#00C8E8] transition-colors text-xs lg:text-sm flex items-center gap-1.5 group"
@@ -284,10 +284,10 @@ export function Footer() {
 
           {/* 7. Sitemap (cont) */}
           <div className="col-span-1">
-            <h4 className="text-white font-semibold text-xs lg:text-sm tracking-wider uppercase mb-3 hidden sm:block">&nbsp;</h4>
+            <h3 className="text-white font-semibold text-xs lg:text-sm tracking-wider uppercase mb-3 hidden sm:block">&nbsp;</h3>
             <ul className="space-y-1 lg:space-y-1.5">
               {footerLinks.sitemap.slice(6).map((link) => (
-                <li key={link.name} className="py-1">
+                <li key={link.name} className="py-2">
                   <Link 
                     href={link.href}
                     className="text-white/50 hover:text-[#00C8E8] transition-colors text-xs lg:text-sm flex items-center gap-1.5 group"
@@ -302,7 +302,7 @@ export function Footer() {
 
           {/* 8. CTA */}
           <div className="col-span-3 sm:col-span-2 lg:col-span-1">
-            <h4 className="text-white font-semibold text-xs lg:text-sm tracking-wider uppercase mb-3 hidden sm:block">&nbsp;</h4>
+            <h3 className="text-white font-semibold text-xs lg:text-sm tracking-wider uppercase mb-3 hidden sm:block">&nbsp;</h3>
             <div className="flex flex-wrap items-center gap-2">
               <a
                 href={BOOKING_URL}
@@ -323,7 +323,7 @@ export function Footer() {
 
           {/* 9. Copyright */}
           <div className="col-span-3 sm:col-span-1 lg:col-span-3">
-            <h4 className="text-white font-semibold text-xs lg:text-sm tracking-wider uppercase mb-3 hidden sm:block">&nbsp;</h4>
+            <h3 className="text-white font-semibold text-xs lg:text-sm tracking-wider uppercase mb-3 hidden sm:block">&nbsp;</h3>
             <p className="text-white/30 text-xs">
               &copy; 2026 New Vision Dental Clinic. All rights reserved.
             </p>

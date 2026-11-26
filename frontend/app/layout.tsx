@@ -6,7 +6,7 @@ import { Header } from './components/layout/header';
 import { Footer } from './components/layout/footer';
 import OrganizationSchema from './components/seo/OrganizationSchema';
 
-const siteUrl = 'https://newvisiondentalclinic.com';
+const siteUrl = 'https://www.newvisiondentalclinic.com';
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -36,7 +36,7 @@ export const metadata: Metadata = {
     'Dr Felix Govina dentist',
     'dental clinic near me',
   ],
-  authors: [{ name: 'Dr. Felix Govina, BDS, MPH, MSc', url: 'https://newvisiondentalclinic.com/about' }],
+  authors: [{ name: 'Dr. Felix Govina, BDS, MPH, MSc', url: 'https://www.newvisiondentalclinic.com/about' }],
   creator: 'New Vision Dental Clinic',
   publisher: 'New Vision Dental Clinic',
   category: 'Medical / Healthcare',
@@ -90,7 +90,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en-GH">
       <head>
         {/* Google Analytics 4 (GA4) */}
         <Script

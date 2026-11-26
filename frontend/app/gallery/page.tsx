@@ -17,13 +17,13 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Smile Transformation Gallery | Before & After Dental Care Accra",
     description: "Real patient transformations — browse verified before and after dental photos at New Vision Dental Clinic.",
-    url: "https://newvisiondentalclinic.com/gallery",
+    url: "https://www.newvisiondentalclinic.com/gallery",
     siteName: "New Vision Dental Clinic",
     locale: "en_GH",
     type: "website",
   },
   alternates: {
-    canonical: "https://newvisiondentalclinic.com/gallery",
+    canonical: "https://www.newvisiondentalclinic.com/gallery",
   },
 };
 

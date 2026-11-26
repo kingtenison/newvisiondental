@@ -1,7 +1,7 @@
 import { getServerSupabase } from '@/app/lib/supabase-server';
 
 export async function GET() {
-  const baseUrl = 'https://newvisiondentalclinic.com';
+  const baseUrl = 'https://www.newvisiondentalclinic.com';
   const currentDate = new Date().toISOString().split('T')[0];
 
   const staticRoutes = [

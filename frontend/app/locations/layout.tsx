@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Dental Clinic Locations in Accra | North Legon, Ashaley Botwe, ACP Estate",
     description: "Three convenient, modern dental clinic locations across Accra, Ghana. Find the branch nearest to you and book today.",
-    url: "https://newvisiondentalclinic.com/locations",
+    url: "https://www.newvisiondentalclinic.com/locations",
     siteName: "New Vision Dental Clinic",
     locale: "en_GH",
     type: "website",
@@ -29,7 +29,7 @@ export const metadata: Metadata = {
     ],
   },
   alternates: {
-    canonical: "https://newvisiondentalclinic.com/locations",
+    canonical: "https://www.newvisiondentalclinic.com/locations",
   },
 };
 

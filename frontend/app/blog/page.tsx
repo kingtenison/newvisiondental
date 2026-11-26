@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { getServerSupabase } from "@/app/lib/supabase-server";
 import BlogClient from "@/app/components/BlogClient";
+import CostGuides from "@/app/components/sections/CostGuides";
 
 export const dynamic = "force-dynamic";
 
@@ -18,13 +19,13 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Dental Health Blog & Expert Guides | New Vision Dental Clinic",
     description: "Expert dental health tips, guides, and insights from New Vision Dental Clinic in Accra, Ghana.",
-    url: "https://newvisiondentalclinic.com/blog",
+    url: "https://www.newvisiondentalclinic.com/blog",
     siteName: "New Vision Dental Clinic",
     locale: "en_GH",
     type: "website",
   },
   alternates: {
-    canonical: "https://newvisiondentalclinic.com/blog",
+    canonical: "https://www.newvisiondentalclinic.com/blog",
   },
 };
 
@@ -42,5 +43,10 @@ async function getBlogPosts() {
 
 export default async function BlogPage() {
   const posts = await getBlogPosts();
-  return <BlogClient posts={posts} />;
+  return (
+    <>
+      <BlogClient posts={posts} />
+      <CostGuides />
+    </>
+  );
 }

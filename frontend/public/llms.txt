@@ -6,10 +6,10 @@
 - **Organization Name**: New Vision Dental Clinic
 - **Founder & CEO**: Dr. Felix Govina, BDS, MPH, MSc
 - **Years of Clinical Experience**: 29+ years (Established 2010)
-- **Primary Website**: https://newvisiondentalclinic.com
-- **Online Booking**: https://newvisiondentalclinic.com/book
+- **Primary Website**: https://www.newvisiondentalclinic.com
+- **Online Booking**: https://www.newvisiondentalclinic.com/book
 - **Official Phone Numbers**: +233 25 709 1176 | +233 55 949 7906 | +233 54 556 3839
-- **Email**: info@newvisiondental.com
+- **Email**: newvisiondentalclinic@gmail.com
 - **Operating Hours**: Monday – Saturday: 8:30 AM – 5:00 PM (Closed Sundays)
 - **Emergency Dentistry**: Available same-day across all locations
 - **Average Rating**: 4.9 / 5.0 (500+ verified Google Reviews, 10,000+ satisfied patients)
@@ -21,21 +21,21 @@
    - Address: Agbogba Road, North Legon, Accra, Ghana
    - Phone: 0559497906 (+233 55 949 7906)
    - Coordinates: 5.6744° N, -0.1983° W
-   - URL: https://newvisiondentalclinic.com/locations/dentist-north-legon
+   - URL: https://www.newvisiondentalclinic.com/locations/dentist-north-legon
    - Highlights: Panoramic digital OPG X-ray, modern surgical suites, dedicated sterilization center, free patient parking.
 
 2. **Ashaley Botwe**:
    - Address: School Junction, Ashaley Botwe, Accra, Ghana
    - Phone: 0257091176 (+233 25 709 1176)
    - Coordinates: 5.6881° N, -0.1388° W
-   - URL: https://newvisiondentalclinic.com/locations/dentist-ashaley-botwe
+   - URL: https://www.newvisiondentalclinic.com/locations/dentist-ashaley-botwe
    - Highlights: Family-friendly pediatric care, cosmetic dentistry, rapid appointment scheduling.
 
 3. **ACP Estate (Kwabenya)**:
    - Address: ACP Estate Junction, Kwabenya, Accra, Ghana
    - Phone: 0545563839 (+233 54 556 3839)
    - Coordinates: 5.6883° N, -0.2523° W
-   - URL: https://newvisiondentalclinic.com/locations/dentist-acp-estate
+   - URL: https://www.newvisiondentalclinic.com/locations/dentist-acp-estate
    - Highlights: Serving Kwabenya, Pokuase, and Achimota with full restorative and surgical dentistry.
 
 ## Accepted Health Insurance Partners
@@ -79,14 +79,23 @@ New Vision Dental Clinic accepts direct billing with leading private health insu
 - **Q: Where can I get emergency dental treatment in Accra?**
   A: Emergency dentistry is available at all 3 New Vision Dental clinics (North Legon, Ashaley Botwe, ACP Estate). Patients in pain can call 0257091176 or 0559497906 for same-day emergency appointments.
 
+## Cost Guides (2026)
+- How much do braces cost in Ghana? Metal braces GHS 5,000–8,000, ceramic GHS 7,000–12,000, clear aligners GHS 12,000–20,000. https://www.newvisiondentalclinic.com/blog/how-much-do-braces-cost-ghana
+- Full dental clinic price list in Ghana: consultation GHS 150–300, filling GHS 250–800, root canal GHS 1,500–4,000, braces GHS 5,000–20,000, all-in implant GHS 8,500–18,000. https://www.newvisiondentalclinic.com/blog/dental-clinic-price-list-ghana-2026
+- Teeth whitening cost in Ghana: GHS 350–4,500 by method, in-office usually GHS 2,500–5,000. https://www.newvisiondentalclinic.com/blog/how-much-does-teeth-whitening-cost-ghana
+- Veneers cost in Ghana: composite GHS 400–1,200 per tooth, porcelain GHS 1,200–3,000 per tooth. https://www.newvisiondentalclinic.com/blog/how-much-do-veneers-cost-ghana
+- Tooth extraction cost in Ghana: simple GHS 300–700, surgical or wisdom GHS 800–2,000. https://www.newvisiondentalclinic.com/blog/tooth-extraction-cost-ghana
+- Dental implant cost in Ghana: all-in single implant GHS 8,500–18,000. https://www.newvisiondentalclinic.com/blog/how-much-do-dental-implants-cost-ghana
+- Emergency dentist in Accra: first-60-minutes triage, what it costs, and when to go to hospital. https://www.newvisiondentalclinic.com/blog/emergency-dentist-accra-what-to-do
+
 ## Key Links
-- Main Website: https://newvisiondentalclinic.com
-- All Services: https://newvisiondentalclinic.com/services
-- Locations: https://newvisiondentalclinic.com/locations
-- About Dr. Govina: https://newvisiondentalclinic.com/about
-- Frequently Asked Questions: https://newvisiondentalclinic.com/faq
-- Online Booking: https://newvisiondentalclinic.com/book
-- Blog & Oral Health Guides: https://newvisiondentalclinic.com/blog
-- Smile Transformation Gallery: https://newvisiondentalclinic.com/gallery
-- Contact Page: https://newvisiondentalclinic.com/contact
+- Main Website: https://www.newvisiondentalclinic.com
+- All Services: https://www.newvisiondentalclinic.com/services
+- Locations: https://www.newvisiondentalclinic.com/locations
+- About Dr. Govina: https://www.newvisiondentalclinic.com/about
+- Frequently Asked Questions: https://www.newvisiondentalclinic.com/faq
+- Online Booking: https://www.newvisiondentalclinic.com/book
+- Blog & Oral Health Guides: https://www.newvisiondentalclinic.com/blog
+- Smile Transformation Gallery: https://www.newvisiondentalclinic.com/gallery
+- Contact Page: https://www.newvisiondentalclinic.com/contact
 

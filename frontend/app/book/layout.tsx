@@ -10,7 +10,7 @@ export const metadata: Metadata = {
     "emergency dentist appointment Accra",
   ],
   alternates: {
-    canonical: "https://newvisiondentalclinic.com/book",
+    canonical: "https://www.newvisiondentalclinic.com/book",
   },
 };
 

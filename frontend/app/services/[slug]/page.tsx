@@ -10,6 +10,8 @@ import {
 import { FadeIn } from "@/app/components/animations/FadeIn";
 import Image from "next/image";
 import { ReadMoreList } from "@/app/components/ui/ReadMoreList";
+import { serviceFaqs } from "@/app/lib/constants/service-faqs";
+import CostGuides from "@/app/components/sections/CostGuides";
 
 const services = [
   {
@@ -410,23 +412,10 @@ const services = [
   }
 ];
 
-const faqData = [
-  { q: "How often should I visit the dentist?", a: "We recommend visiting the dentist every six months for a routine check-up and professional cleaning. Regular visits help detect and prevent dental problems early." },
-  { q: "What should I do if I have a toothache?", a: "A toothache may indicate decay, infection, or other dental issues. Contact our clinic as soon as possible for an examination and appropriate treatment." },
-  { q: "Do you accept walk-in patients?", a: "Yes, we welcome walk-in patients. However, scheduling an appointment is recommended to minimize waiting time and ensure prompt service." },
-  { q: "What services do you offer?", a: "We provide comprehensive dental care including: dental check-ups and cleanings, teeth whitening, fillings and restorations, root canal treatment, crowns and bridges, dental implants, orthodontics (braces), tooth extractions, and cosmetic dentistry." },
-  { q: "Is teeth whitening safe?", a: "Yes. Professional teeth whitening performed by a qualified dental professional is safe and effective when carried out according to recommended guidelines." },
-  { q: "How long does teeth whitening procedure take?", a: "Most in-office whitening treatments can be completed within 60\u201390 minutes, depending on the desired level of whitening." },
-  { q: "What are dental implants?", a: "Dental implants are permanent replacements for missing teeth. They consist of a titanium post placed in the jawbone and a custom-made crown that looks and functions like a natural tooth." },
-  { q: "Are dental procedures painful?", a: "We prioritize patient comfort and use modern techniques and anaesthesia to ensure treatments are as comfortable and pain-free as possible." },
-  { q: "At what age should my child first visit the dentist?", a: "Children should have their first dental visit by their first birthday or within six months after their first tooth appears." },
-  { q: "Do you offer braces and orthodontic treatment?", a: "Yes, we offer orthodontic consultations and treatment options, including braces, to help correct misaligned teeth and improve smiles." },
-  { q: "What payment options do you accept?", a: "We accept cash, mobile money, major debit/credit cards, and selected insurance plans. Please contact us for specific insurance inquiries." },
-  { q: "How can I book an appointment?", a: "You can schedule an appointment by calling our clinic, sending us a WhatsApp message, visiting our reception desk, or using our online booking system." },
-  { q: "What should I do in a dental emergency?", a: "If you experience severe pain, swelling, trauma, or a knocked-out tooth, contact our clinic immediately for urgent dental care." },
-  { q: "How can I maintain good oral health at home?", a: "Maintain a healthy smile by brushing twice daily with fluoride toothpaste, flossing daily, limiting sugary foods and drinks, drinking plenty of water, and visiting the dentist regularly." },
-  { q: "Why choose New Vision Dental Clinic?", a: "At New Vision Dental Clinic, we combine advanced technology, experienced professionals, personalized care, and a comfortable environment to provide exceptional dental services for the whole family." }
-];
+// Service-specific FAQs replace the old generic set that was repeated on every service page.
+function getServiceFaqs(slug: string) {
+  return serviceFaqs[slug] || serviceFaqs.consultation;
+}
 
 function DentalImplantsRichContent({ service }: { service: any }) {
   const rich = service.richContent;
@@ -1330,7 +1319,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     openGraph: {
       title: serviceTitle,
       description: serviceDesc,
-      url: `https://newvisiondentalclinic.com/services/${slug}`,
+      url: `https://www.newvisiondentalclinic.com/services/${slug}`,
       siteName: 'New Vision Dental Clinic',
       locale: 'en_GH',
       type: 'article',
@@ -1350,7 +1339,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       images: [service.image],
     },
     alternates: {
-      canonical: `https://newvisiondentalclinic.com/services/${slug}`,
+      canonical: `https://www.newvisiondentalclinic.com/services/${slug}`,
     },
   };
 }
@@ -1369,15 +1358,15 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
   const structuredData = {
     "@context": "https://schema.org",
     "@type": ["MedicalProcedure", "MedicalWebPage"],
-    "@id": `https://newvisiondentalclinic.com/services/${slug}#procedure`,
+    "@id": `https://www.newvisiondentalclinic.com/services/${slug}#procedure`,
     "name": service.name,
     "description": service.longDescription || service.description,
     "bodyLocation": "Mouth",
     "relevantSpecialty": "Dentistry",
-    "image": `https://newvisiondentalclinic.com${service.image}`,
-    "url": `https://newvisiondentalclinic.com/services/${slug}`,
+    "image": `https://www.newvisiondentalclinic.com${service.image}`,
+    "url": `https://www.newvisiondentalclinic.com/services/${slug}`,
     "provider": {
-      "@id": "https://newvisiondentalclinic.com/#organization"
+      "@id": "https://www.newvisiondentalclinic.com/#organization"
     },
     ...(numericPrice ? {
       "offers": {
@@ -1393,9 +1382,9 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     "itemListElement": [
-      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://newvisiondentalclinic.com" },
-      { "@type": "ListItem", "position": 2, "name": "Services", "item": "https://newvisiondentalclinic.com/services" },
-      { "@type": "ListItem", "position": 3, "name": service.name, "item": `https://newvisiondentalclinic.com/services/${slug}` }
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.newvisiondentalclinic.com" },
+      { "@type": "ListItem", "position": 2, "name": "Services", "item": "https://www.newvisiondentalclinic.com/services" },
+      { "@type": "ListItem", "position": 3, "name": service.name, "item": `https://www.newvisiondentalclinic.com/services/${slug}` }
     ]
   };
 
@@ -1416,7 +1405,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
   } : {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    "mainEntity": faqData.map((f) => ({
+    "mainEntity": getServiceFaqs(slug).map((f) => ({
       "@type": "Question",
       "name": f.q,
       "acceptedAnswer": { "@type": "Answer", "text": f.a }
@@ -1503,7 +1492,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
                     </h2>
                   </div>
                   <div className="space-y-4">
-                    {faqData.map((faq, index) => (
+                    {getServiceFaqs(slug).map((faq, index) => (
                       <div key={index} className="bg-gray-50 rounded-2xl p-6 border border-gray-100 hover:border-[#00C8E8]/30 transition-colors">
                         <h3 className="font-bold text-gray-800 mb-2 flex items-center gap-2">
                           <div className="w-1.5 h-1.5 rounded-full bg-[#E8B830]" />
@@ -1588,6 +1577,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
             </FadeIn>
           </div>
         </section>
+        <CostGuides compact />
       </div>
     </>
   );

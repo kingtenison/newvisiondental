@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "About Dr. Felix Govina & New Vision Dental Clinic | Accra, Ghana",
     description: "29+ years of clinical dentistry led by Dr. Felix Govina. 3 clinics in North Legon, Ashaley Botwe & ACP Estate Kwabenya.",
-    url: "https://newvisiondentalclinic.com/about",
+    url: "https://www.newvisiondentalclinic.com/about",
     siteName: "New Vision Dental Clinic",
     locale: "en_GH",
     type: "profile",
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
     ],
   },
   alternates: {
-    canonical: "https://newvisiondentalclinic.com/about",
+    canonical: "https://www.newvisiondentalclinic.com/about",
   },
 };
 

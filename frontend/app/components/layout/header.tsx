@@ -346,6 +346,7 @@ export function Header() {
                   <div className="flex md:hidden items-center gap-2">
                     <a
                       href="tel:+2330559497906"
+                      aria-label="Call New Vision Dental Clinic on 0559497906"
                       className="flex items-center justify-center w-10 h-10 rounded-full bg-[#1A4FAD]/10 hover:bg-[#1A4FAD]/20 transition-all duration-300"
                     >
                       <Phone className="w-5 h-5 text-[#1A4FAD]" />
@@ -361,7 +362,7 @@ export function Header() {
                       ) : (
                         <Link
                           href="/login"
-                          className="px-3 py-2 text-white text-sm font-medium rounded-full bg-white/10 hover:bg-white/20 transition-all duration-300 border border-white/20"
+                          className="px-3 py-2 text-white text-sm font-medium rounded-full bg-[#0D2A60] hover:bg-[#071b3d] transition-all duration-300 border border-white/20"
                         >
                           Log in
                         </Link>
@@ -436,7 +437,7 @@ export function Header() {
                   <div className="w-12 h-12 rounded-full btn-golden-shine flex items-center justify-center shadow-lg shadow-[#E8B830]/30 mb-0.5">
                     <Icon className="w-5 h-5" />
                   </div>
-                  <span className="text-[9px] font-semibold text-[#E8B830]">{item.label}</span>
+                  <span className="text-[11px] font-semibold text-[#F5D77A]">{item.label}</span>
                 </a>
               )
             }
@@ -448,7 +449,7 @@ export function Header() {
                 className="flex flex-col items-center justify-center py-2 px-2 text-gray-500 hover:text-[#E8B830] transition-colors duration-200"
               >
                 <Icon className="w-5 h-5 mb-0.5" />
-                <span className="text-[9px] font-medium">{item.label}</span>
+                <span className="text-[11px] font-medium text-gray-700">{item.label}</span>
               </Link>
             )
           })}

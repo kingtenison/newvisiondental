@@ -16,6 +16,17 @@ bun dev
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
+## Seeding blog content
+
+Seed scripts read the Supabase **service-role key** from the environment — it is never committed:
+
+```bash
+SUPABASE_SERVICE_ROLE_KEY=<your-service-role-key> node seed-blogs.mjs
+SUPABASE_SERVICE_ROLE_KEY=<your-service-role-key> node seed-seo-articles.mjs
+```
+
+`seed-blogs.mjs` is the single canonical seed for the original ten articles. `seed-seo-articles.mjs` publishes the 2026 cost guides from `plans/articles/`. If a service-role key has ever been committed (it was in older versions of `seed-blogs.mjs` and the now-removed `seed-blog-posts.ps1`), **rotate it in the Supabase dashboard** — deleting it from the working tree does not revoke it.
+
 You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.

@@ -135,12 +135,15 @@ export default function EditorialHero() {
             className="mb-4 sm:mb-6"
           >
             <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-7xl xl:text-8xl font-bold leading-[1.1] mb-3 sm:mb-4">
-              <span className="text-white block mb-1 sm:mb-2">
+              {/* Stable, server-rendered H1 for crawlers and screen readers; the animated words below are decorative. */}
+              <span className="sr-only">One of the Best Dental Clinics in Accra, Ghana</span>
+              <span aria-hidden="true" className="text-white block mb-1 sm:mb-2">
                 <SwipeText 
                   className="block"
                 />
               </span>
               <motion.span 
+                aria-hidden="true"
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.8, duration: 0.6 }}
@@ -149,6 +152,7 @@ export default function EditorialHero() {
                 Dental Clinic
               </motion.span>
               <motion.span 
+                aria-hidden="true"
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 1.1, duration: 0.6 }}

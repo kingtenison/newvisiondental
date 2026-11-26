@@ -9,6 +9,7 @@ import {
   AlertTriangle, MapPin, ArrowRight 
 } from "lucide-react";
 import { BOOKING_URL } from "@/app/lib/constants/booking";
+import CostGuides from "@/app/components/sections/CostGuides";
 
 interface FAQItem {
   id: string;
@@ -190,15 +191,15 @@ export default function FAQPage() {
     "@graph": [
       {
         "@type": "FAQPage",
-        "@id": "https://newvisiondentalclinic.com/faq#faqpage",
-        "url": "https://newvisiondentalclinic.com/faq",
+        "@id": "https://www.newvisiondentalclinic.com/faq#faqpage",
+        "url": "https://www.newvisiondentalclinic.com/faq",
         "name": "Frequently Asked Questions — New Vision Dental Clinic",
         "description": "Comprehensive answers regarding dental procedures, consultation pricing, health insurance coverage, and locations in Accra, Ghana.",
         "breadcrumb": {
           "@type": "BreadcrumbList",
           "itemListElement": [
-            { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://newvisiondentalclinic.com" },
-            { "@type": "ListItem", "position": 2, "name": "FAQs", "item": "https://newvisiondentalclinic.com/faq" }
+            { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.newvisiondentalclinic.com" },
+            { "@type": "ListItem", "position": 2, "name": "FAQs", "item": "https://www.newvisiondentalclinic.com/faq" }
           ]
         },
         "mainEntity": faqs.map((f) => ({
@@ -443,6 +444,7 @@ export default function FAQPage() {
             </div>
           </div>
         </section>
+        <CostGuides compact />
       </div>
     </>
   );

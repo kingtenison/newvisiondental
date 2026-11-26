@@ -4,7 +4,7 @@ export default function OrganizationSchema() {
     "@graph": [
       {
         "@type": ["Dentist", "DentalClinic", "MedicalBusiness", "LocalBusiness"],
-        "@id": "https://newvisiondentalclinic.com/#organization",
+        "@id": "https://www.newvisiondentalclinic.com/#organization",
         "name": "New Vision Dental Clinic",
         "alternateName": [
           "New Vision Dental",
@@ -12,18 +12,18 @@ export default function OrganizationSchema() {
           "New Vision Dental Clinic Accra"
         ],
         "legalName": "New Vision Dental Clinic",
-        "url": "https://newvisiondentalclinic.com",
+        "url": "https://www.newvisiondentalclinic.com",
         "logo": {
           "@type": "ImageObject",
-          "url": "https://newvisiondentalclinic.com/images/nv-new-logo-03.png",
+          "url": "https://www.newvisiondentalclinic.com/images/nv-new-logo-03.png",
           "caption": "New Vision Dental Clinic Logo"
         },
-        "image": "https://newvisiondentalclinic.com/images/hero/hero-1.jpg",
+        "image": "https://www.newvisiondentalclinic.com/images/hero/hero-1.jpg",
         "description": "Premier private dental clinic in Accra, Ghana offering expert dental implants, BlancOne teeth whitening, root canal treatment, braces, emergency dentistry, and routine oral care across 3 modern clinics.",
         "foundingDate": "2010",
         "telephone": "+233257091176",
-        "email": "info@newvisiondental.com",
-        "priceRange": "GHS 100 - GHS 5,000",
+        "email": "newvisiondentalclinic@gmail.com",
+        "priceRange": "GHS 100 - GHS 20,000",
         "currenciesAccepted": "GHS",
         "paymentAccepted": "Cash, Credit Card, Visa, Mastercard, Mobile Money, MTN MoMo, Telecel Cash, Direct Health Insurance Billing",
         "openingHours": [
@@ -37,13 +37,13 @@ export default function OrganizationSchema() {
         ],
         "founder": {
           "@type": "Person",
-          "@id": "https://newvisiondentalclinic.com/about#dr-felix-govina",
+          "@id": "https://www.newvisiondentalclinic.com/about#dr-felix-govina",
           "name": "Dr. Felix Govina",
           "honorificPrefix": "Dr.",
           "honorificSuffix": "BDS, MPH, MSc",
           "jobTitle": "Founder, CEO & Lead Dental Surgeon",
           "description": "Senior dental surgeon with over 29 years of clinical practice in dentistry, public health, and occupational safety. Served 15 years as a military dental officer in the Ghana Armed Forces and 7 years with the United Nations.",
-          "image": "https://newvisiondentalclinic.com/images/team/CEO.jpg"
+          "image": "https://www.newvisiondentalclinic.com/images/team/CEO.jpg"
         },
         "aggregateRating": {
           "@type": "AggregateRating",
@@ -80,12 +80,12 @@ export default function OrganizationSchema() {
         "department": [
           {
             "@type": "DentalClinic",
-            "@id": "https://newvisiondentalclinic.com/locations/dentist-north-legon#branch",
+            "@id": "https://www.newvisiondentalclinic.com/locations/dentist-north-legon#branch",
             "name": "New Vision Dental Clinic — North Legon Branch (Flagship)",
             "telephone": "+233559497906",
-            "url": "https://newvisiondentalclinic.com/locations/dentist-north-legon",
-            "image": "https://newvisiondentalclinic.com/images/locations/north-legon-clinic.jpg",
-            "priceRange": "GHS 100 - GHS 5,000",
+            "url": "https://www.newvisiondentalclinic.com/locations/dentist-north-legon",
+            "image": "https://www.newvisiondentalclinic.com/images/locations/north-legon-clinic.jpg",
+            "priceRange": "GHS 100 - GHS 20,000",
             "address": {
               "@type": "PostalAddress",
               "streetAddress": "Agbogba Road",
@@ -111,12 +111,12 @@ export default function OrganizationSchema() {
           },
           {
             "@type": "DentalClinic",
-            "@id": "https://newvisiondentalclinic.com/locations/dentist-ashaley-botwe#branch",
+            "@id": "https://www.newvisiondentalclinic.com/locations/dentist-ashaley-botwe#branch",
             "name": "New Vision Dental Clinic — Ashaley Botwe Branch",
             "telephone": "+233257091176",
-            "url": "https://newvisiondentalclinic.com/locations/dentist-ashaley-botwe",
-            "image": "https://newvisiondentalclinic.com/images/locations/ashaley-botwe-clinic.jpg",
-            "priceRange": "GHS 100 - GHS 5,000",
+            "url": "https://www.newvisiondentalclinic.com/locations/dentist-ashaley-botwe",
+            "image": "https://www.newvisiondentalclinic.com/images/locations/ashaley-botwe-clinic.jpg",
+            "priceRange": "GHS 100 - GHS 20,000",
             "address": {
               "@type": "PostalAddress",
               "streetAddress": "School Junction",
@@ -142,12 +142,12 @@ export default function OrganizationSchema() {
           },
           {
             "@type": "DentalClinic",
-            "@id": "https://newvisiondentalclinic.com/locations/dentist-acp-estate#branch",
+            "@id": "https://www.newvisiondentalclinic.com/locations/dentist-acp-estate#branch",
             "name": "New Vision Dental Clinic — ACP Estate Kwabenya Branch",
             "telephone": "+233545563839",
-            "url": "https://newvisiondentalclinic.com/locations/dentist-acp-estate",
-            "image": "https://newvisiondentalclinic.com/images/locations/acp-estate-clinic.jpg",
-            "priceRange": "GHS 100 - GHS 5,000",
+            "url": "https://www.newvisiondentalclinic.com/locations/dentist-acp-estate",
+            "image": "https://www.newvisiondentalclinic.com/images/locations/acp-estate-clinic.jpg",
+            "priceRange": "GHS 100 - GHS 20,000",
             "address": {
               "@type": "PostalAddress",
               "streetAddress": "ACP Estate Junction",
@@ -203,7 +203,7 @@ export default function OrganizationSchema() {
                 "name": "Dental Implants",
                 "description": "Permanent titanium tooth root replacement and custom crown restoration."
               },
-              "price": "2500",
+              "price": "8500",
               "priceCurrency": "GHS"
             },
             {
@@ -242,7 +242,9 @@ export default function OrganizationSchema() {
                 "@type": "MedicalProcedure",
                 "name": "Orthodontics & Braces",
                 "description": "Metal, ceramic braces and clear orthodontic aligners."
-              }
+              },
+              "price": "5000",
+              "priceCurrency": "GHS"
             },
             {
               "@type": "Offer",
@@ -250,26 +252,28 @@ export default function OrganizationSchema() {
                 "@type": "MedicalProcedure",
                 "name": "Emergency Dentistry",
                 "description": "Same day emergency toothache and trauma care in Accra."
-              }
+              },
+              "price": "300",
+              "priceCurrency": "GHS"
             }
           ]
         }
       },
       {
         "@type": "WebSite",
-        "@id": "https://newvisiondentalclinic.com/#website",
-        "url": "https://newvisiondentalclinic.com",
+        "@id": "https://www.newvisiondentalclinic.com/#website",
+        "url": "https://www.newvisiondentalclinic.com",
         "name": "New Vision Dental Clinic",
         "description": "Official website of New Vision Dental Clinic in Accra, Ghana",
         "publisher": {
-          "@id": "https://newvisiondentalclinic.com/#organization"
+          "@id": "https://www.newvisiondentalclinic.com/#organization"
         },
         "potentialAction": [
           {
             "@type": "ReserveAction",
             "target": {
               "@type": "EntryPoint",
-              "urlTemplate": "https://newvisiondentalclinic.com/book",
+              "urlTemplate": "https://www.newvisiondentalclinic.com/book",
               "inLanguage": "en-US",
               "actionPlatform": [
                 "http://schema.org/DesktopWebPlatform",

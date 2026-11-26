@@ -266,28 +266,28 @@ export default function AboutPage() {
     "@graph": [
       {
         "@type": "AboutPage",
-        "@id": "https://newvisiondentalclinic.com/about#webpage",
-        "url": "https://newvisiondentalclinic.com/about",
+        "@id": "https://www.newvisiondentalclinic.com/about#webpage",
+        "url": "https://www.newvisiondentalclinic.com/about",
         "name": "About Dr. Felix Govina & New Vision Dental Clinic",
         "description": "Learn about Dr. Felix Govina (BDS, MPH, MSc) and New Vision Dental Clinic in Accra, Ghana.",
         "breadcrumb": {
           "@type": "BreadcrumbList",
           "itemListElement": [
-            { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://newvisiondentalclinic.com" },
-            { "@type": "ListItem", "position": 2, "name": "About Us", "item": "https://newvisiondentalclinic.com/about" }
+            { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.newvisiondentalclinic.com" },
+            { "@type": "ListItem", "position": 2, "name": "About Us", "item": "https://www.newvisiondentalclinic.com/about" }
           ]
         },
         "mainEntity": {
           "@type": "Person",
-          "@id": "https://newvisiondentalclinic.com/about#dr-felix-govina",
+          "@id": "https://www.newvisiondentalclinic.com/about#dr-felix-govina",
           "name": "Dr. Felix Govina",
           "honorificPrefix": "Dr.",
           "honorificSuffix": "BDS, MPH, MSc",
           "jobTitle": "Founder, CEO & Lead Dental Surgeon",
           "worksFor": {
-            "@id": "https://newvisiondentalclinic.com/#organization"
+            "@id": "https://www.newvisiondentalclinic.com/#organization"
           },
-          "image": "https://newvisiondentalclinic.com/images/team/CEO.jpg",
+          "image": "https://www.newvisiondentalclinic.com/images/team/CEO.jpg",
           "description": "Seasoned dental surgeon with over 29 years of clinical practice in dentistry, public health, and occupational safety. Served 15 years as a military dental officer in the Ghana Armed Forces and 7 years as a UN professional dentist.",
           "alumniOf": "University of Ghana Dental School",
           "knowsAbout": [

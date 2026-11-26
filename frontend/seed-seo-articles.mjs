@@ -1,14 +1,17 @@
-import fs from "fs";
 import { posts as batchA } from "../plans/articles/batch-a.mjs";
 import { posts as batchB } from "../plans/articles/batch-b.mjs";
 import { posts as batchC } from "../plans/articles/batch-c.mjs";
+import { posts as batchD } from "../plans/articles/batch-d.mjs";
+import { posts as batchE } from "../plans/articles/batch-e.mjs";
 
-// Reuse the credentials already present in seed-blogs.mjs rather than duplicating them here.
-const source = fs.readFileSync(new URL("./seed-blogs.mjs", import.meta.url), "utf8");
-const SUPABASE_URL = source.match(/const SUPABASE_URL = "([^"]+)"/)[1];
-const SERVICE_KEY = source.match(/const SERVICE_KEY = "([^"]+)"/)[1];
+const SUPABASE_URL = process.env.NEXT_PUBLIC_SUPABASE_URL || "https://ovcjagthpbeapizvjehv.supabase.co";
+const SERVICE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY;
+if (!SERVICE_KEY) {
+  throw new Error("Set SUPABASE_SERVICE_ROLE_KEY in your environment before seeding. Never commit the service-role key.");
+}
 
-const posts = [...batchA, ...batchB, ...batchC];
+// Later batches override earlier ones, so corrected/rewritten articles win.
+const posts = [...new Map([...batchA, ...batchB, ...batchC, ...batchD, ...batchE].map((post) => [post.slug, post])).values()];
 
 console.log(`Preparing ${posts.length} SEO articles...`);
 for (const post of posts) {
@@ -19,7 +22,7 @@ for (const post of posts) {
 }
 
 for (const post of posts) {
-  const res = await fetch(`${SUPABASE_URL}/rest/v1/blogs`, {
+  const res = await fetch(`${SUPABASE_URL}/rest/v1/blogs?on_conflict=slug`, {
     method: "POST",
     headers: {
       apikey: SERVICE_KEY,

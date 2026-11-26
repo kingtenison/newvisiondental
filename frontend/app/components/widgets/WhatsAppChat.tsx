@@ -180,6 +180,7 @@ export default function WhatsAppChat() {
       {/* Premium Floating Button */}
       <motion.button
         onClick={() => setIsOpen(!isOpen)}
+        aria-label={isOpen ? "Close the dental chat assistant" : "Open the dental chat assistant"}
         className="fixed bottom-24 lg:bottom-8 right-6 z-50 w-16 h-16 rounded-full bg-gradient-to-br from-[#1A4FAD] via-[#0D2A60] to-[#00C8E8] text-white shadow-[0_0_40px_rgba(26,79,173,0.4)] flex items-center justify-center hover:scale-110 active:scale-95 transition-all duration-300 group"
         initial={{ scale: 0, y: 100 }}
         animate={{ scale: 1, y: 0 }}
@@ -239,6 +240,7 @@ export default function WhatsAppChat() {
                 </div>
                 <button 
                   onClick={() => setIsOpen(false)}
+                  aria-label="Close chat"
                   className="p-3 hover:bg-white/10 rounded-full transition-colors"
                 >
                   <X className="w-5 h-5 text-white/50" />
@@ -335,6 +337,7 @@ export default function WhatsAppChat() {
                 />
                 <button
                   type="submit"
+                  aria-label="Send message"
                   className="absolute right-2 top-1/2 -translate-y-1/2 w-11 h-11 rounded-xl bg-[#1A4FAD] text-white flex items-center justify-center hover:bg-[#0D2A60] transition-all"
                 >
                   <ArrowRight className="w-5 h-5" />

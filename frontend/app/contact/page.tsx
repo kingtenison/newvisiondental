@@ -16,13 +16,13 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Contact & Book Dental Appointment | New Vision Dental Clinic Accra',
     description: 'Get in touch with New Vision Dental Clinic. 3 convenient branches across Accra. Quick appointments and same-day emergency support.',
-    url: 'https://newvisiondentalclinic.com/contact',
+    url: 'https://www.newvisiondentalclinic.com/contact',
     siteName: 'New Vision Dental Clinic',
     locale: 'en_GH',
     type: 'website',
   },
   alternates: {
-    canonical: 'https://newvisiondentalclinic.com/contact',
+    canonical: 'https://www.newvisiondentalclinic.com/contact',
   },
 };
 
@@ -30,16 +30,16 @@ export default function ContactPage() {
   const contactSchema = {
     "@context": "https://schema.org",
     "@type": "ContactPage",
-    "@id": "https://newvisiondentalclinic.com/contact#webpage",
-    "url": "https://newvisiondentalclinic.com/contact",
+    "@id": "https://www.newvisiondentalclinic.com/contact#webpage",
+    "url": "https://www.newvisiondentalclinic.com/contact",
     "name": "Contact New Vision Dental Clinic",
     "description": "Contact information and appointment booking for New Vision Dental Clinic branches in Accra, Ghana.",
     "mainEntity": {
       "@type": "DentalClinic",
-      "@id": "https://newvisiondentalclinic.com/#organization",
+      "@id": "https://www.newvisiondentalclinic.com/#organization",
       "name": "New Vision Dental Clinic",
       "telephone": "+233257091176",
-      "email": "info@newvisiondental.com",
+      "email": "newvisiondentalclinic@gmail.com",
       "contactPoint": [
         {
           "@type": "ContactPoint",

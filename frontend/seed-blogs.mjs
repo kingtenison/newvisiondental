@@ -1,7 +1,10 @@
 import { writeFileSync } from "fs";
 
-const SUPABASE_URL = "https://ovcjagthpbeapizvjehv.supabase.co";
-const SERVICE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im92Y2phZ3RocGJlYXBpenZqZWh2Iiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc3NDI4ODExMCwiZXhwIjoyMDg5ODY0MTEwfQ.YQKxQ7XM3_rWj17Bwz_MDZhvXeSPxck92FyVdgxV2EU";
+const SUPABASE_URL = process.env.NEXT_PUBLIC_SUPABASE_URL || "https://ovcjagthpbeapizvjehv.supabase.co";
+const SERVICE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY;
+if (!SERVICE_KEY) {
+  throw new Error("Set SUPABASE_SERVICE_ROLE_KEY in your environment before seeding. Never commit the service-role key.");
+}
 
 const posts = [
   {
@@ -31,12 +34,12 @@ const posts = [
 <p>At New Vision Dental Clinic, our pricing for a single dental implant typically includes:</p>
 <ul>
 <li><strong>Consultation and 3D imaging:</strong> GHS 300 — GHS 500</li>
-<li><strong>Implant fixture (titanium):</strong> GHS 3,000 — GHS 5,000</li>
-<li><strong>Abutment:</strong> GHS 800 — GHS 1,500</li>
-<li><strong>Custom dental crown:</strong> GHS 2,000 — GHS 3,500</li>
+<li><strong>Implant fixture (titanium):</strong> GHS 3,500 — GHS 8,000</li>
+<li><strong>Abutment:</strong> GHS 1,000 — GHS 2,500</li>
+<li><strong>Custom dental crown:</strong> GHS 2,500 — GHS 5,500</li>
 <li><strong>Surgical placement fee:</strong> GHS 1,500 — GHS 2,500</li>
 </ul>
-<p><strong>Total estimated cost for a single implant:</strong> GHS 7,600 — GHS 13,000</p>
+<p><strong>Total estimated cost for a single implant:</strong> GHS 8,500 — GHS 18,000</p>
 
 <h2>Factors That Affect Implant Cost</h2>
 <h3>Bone Grafting</h3>
@@ -55,7 +58,7 @@ const posts = [
 <ul>
 <li><strong>Removable partial denture:</strong> GHS 500 — GHS 2,000 (lasts 3-5 years)</li>
 <li><strong>Dental bridge (3-unit):</strong> GHS 3,000 — GHS 7,000 (lasts 10-15 years)</li>
-<li><strong>Single dental implant:</strong> GHS 7,600 — GHS 13,000 (lasts 20+ years or lifetime)</li>
+<li><strong>Single dental implant:</strong> GHS 8,500 — GHS 18,000 (lasts 20+ years or lifetime)</li>
 </ul>
 <p>While implants have a higher upfront cost, their longevity and bone-preserving benefits often make them the most cost-effective option over time.</p>
 

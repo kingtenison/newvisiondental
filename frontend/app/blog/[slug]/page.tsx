@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { motion } from "framer-motion";
 import { Calendar, User, Clock, ArrowLeft, ArrowRight, Eye, BookOpen, Sparkles, Heart, Share2 } from "lucide-react";
 import { sanitizeHtml } from "@/app/lib/sanitize";
+import { howToSteps } from "@/app/lib/constants/how-to-steps";
 
 // Fetch blog post by slug
 async function getBlogPost(slug: string) {
@@ -79,7 +80,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       images: [{ url: postImage }],
     },
     alternates: {
-      canonical: `https://newvisiondentalclinic.com/blog/${slug}`,
+      canonical: `https://www.newvisiondentalclinic.com/blog/${slug}`,
     },
   };
 }
@@ -97,7 +98,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
   const relatedPosts = await getRelatedPosts(slug);
 
   const postImage = post.image_url || post.featured_image || "/images/hero/hero-1.jpg";
-  const postImageUrl = postImage.startsWith("http") ? postImage : `https://newvisiondentalclinic.com${postImage}`;
+  const postImageUrl = postImage.startsWith("http") ? postImage : `https://www.newvisiondentalclinic.com${postImage}`;
 
   // FAQs written with class="faq-q" / class="faq-a" become FAQPage schema automatically.
   const faqMatches = Array.from(
@@ -111,7 +112,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
   const faqSchema = faqPairs.length > 0 ? {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    "@id": `https://newvisiondentalclinic.com/blog/${slug}#faq`,
+    "@id": `https://www.newvisiondentalclinic.com/blog/${slug}#faq`,
     "mainEntity": faqPairs.map(({ question, answer }) => ({
       "@type": "Question",
       "name": question,
@@ -119,27 +120,57 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
     }))
   } : null;
 
+  const authorName = post.author || "Dr. Felix Govina";
+  const authorIsClinic = !/^dr\./i.test(authorName);
+  const authorSchema = authorIsClinic
+    ? {
+        "@type": "Organization",
+        "name": "New Vision Dental Clinic",
+        "url": "https://www.newvisiondentalclinic.com/about"
+      }
+    : {
+        "@type": "Person",
+        "name": authorName,
+        "jobTitle": authorName.includes("Felix Govina") ? "Lead Dental Surgeon, BDS, MPH, MSc" : "Dental Surgeon",
+        "url": "https://www.newvisiondentalclinic.com/about"
+      };
+
+  const howTo = howToSteps[slug] ? {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    "@id": `https://www.newvisiondentalclinic.com/blog/${slug}#howto`,
+    "name": howToSteps[slug].name,
+    "description": howToSteps[slug].description,
+    "step": howToSteps[slug].steps.map((text, index) => ({
+      "@type": "HowToStep",
+      "position": index + 1,
+      "name": `Step ${index + 1}`,
+      "text": text
+    }))
+  } : null;
+
   const articleSchema = {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
-    "@id": `https://newvisiondentalclinic.com/blog/${slug}#article`,
+    "@id": `https://www.newvisiondentalclinic.com/blog/${slug}#article`,
     "headline": post.title,
     "description": post.excerpt || post.title,
     "image": [postImageUrl],
     "datePublished": post.published_at || new Date().toISOString(),
     "dateModified": post.updated_at || post.published_at || new Date().toISOString(),
-    "author": {
+    "author": authorSchema,
+    "reviewedBy": {
       "@type": "Person",
-      "name": post.author_name || "Dr. Felix Govina",
-      "jobTitle": "Lead Dental Surgeon",
-      "url": "https://newvisiondentalclinic.com/about"
+      "name": "Dr. Felix Govina",
+      "jobTitle": "Lead Dental Surgeon, BDS, MPH, MSc",
+      "url": "https://www.newvisiondentalclinic.com/about"
     },
     "publisher": {
-      "@id": "https://newvisiondentalclinic.com/#organization"
+      "@id": "https://www.newvisiondentalclinic.com/#organization"
     },
     "mainEntityOfPage": {
       "@type": "WebPage",
-      "@id": `https://newvisiondentalclinic.com/blog/${slug}`
+      "@id": `https://www.newvisiondentalclinic.com/blog/${slug}`
     }
   };
 
@@ -147,9 +178,9 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     "itemListElement": [
-      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://newvisiondentalclinic.com" },
-      { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://newvisiondentalclinic.com/blog" },
-      { "@type": "ListItem", "position": 3, "name": post.title, "item": `https://newvisiondentalclinic.com/blog/${slug}` }
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.newvisiondentalclinic.com" },
+      { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://www.newvisiondentalclinic.com/blog" },
+      { "@type": "ListItem", "position": 3, "name": post.title, "item": `https://www.newvisiondentalclinic.com/blog/${slug}` }
     ]
   };
 
@@ -167,6 +198,12 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+        />
+      )}
+      {howTo && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(howTo) }}
         />
       )}
       <div className="min-h-screen bg-[#F2F4F8] pt-[72px] md:pt-20 overflow-x-hidden">
@@ -226,6 +263,9 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
               </div>
             )}
           </div>
+          <p className="mt-4 text-xs text-white/50">
+            Medically reviewed by Dr. Felix Govina, BDS, MPH, MSc — Lead Dental Surgeon · Updated {new Date(post.updated_at || post.published_at).toLocaleDateString('en-US', { month: 'long', year: 'numeric' })}
+          </p>
         </div>
       </section>
 
@@ -263,7 +303,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
                 <h3 className="text-lg font-bold text-[#1A4FAD] mb-4">Share this article</h3>
                 <div className="flex flex-wrap gap-3">
                   <a
-                    href={`https://twitter.com/intent/tweet?text=${encodeURIComponent(post.title)}&url=${encodeURIComponent(`https://newvisiondentalclinic.com/blog/${post.slug}`)}`}
+                    href={`https://twitter.com/intent/tweet?text=${encodeURIComponent(post.title)}&url=${encodeURIComponent(`https://www.newvisiondentalclinic.com/blog/${post.slug}`)}`}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-2 px-5 py-3 bg-white border border-[#E8B830]/15 text-[#1A4FAD] rounded-full text-sm font-medium hover:bg-[#E8B830]/10 hover:border-[#E8B830]/30 transition-all"
@@ -272,7 +312,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
                     Twitter
                   </a>
                   <a
-                    href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(`https://newvisiondentalclinic.com/blog/${post.slug}`)}`}
+                    href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(`https://www.newvisiondentalclinic.com/blog/${post.slug}`)}`}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-2 px-5 py-3 bg-white border border-[#E8B830]/15 text-[#1A4FAD] rounded-full text-sm font-medium hover:bg-[#E8B830]/10 hover:border-[#E8B830]/30 transition-all"
@@ -281,7 +321,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
                     Facebook
                   </a>
                   <a
-                    href={`https://www.linkedin.com/shareArticle?mini=true&url=${encodeURIComponent(`https://newvisiondentalclinic.com/blog/${post.slug}`)}&title=${encodeURIComponent(post.title)}`}
+                    href={`https://www.linkedin.com/shareArticle?mini=true&url=${encodeURIComponent(`https://www.newvisiondentalclinic.com/blog/${post.slug}`)}&title=${encodeURIComponent(post.title)}`}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-2 px-5 py-3 bg-white border border-[#E8B830]/15 text-[#1A4FAD] rounded-full text-sm font-medium hover:bg-[#E8B830]/10 hover:border-[#E8B830]/30 transition-all"
@@ -313,6 +353,26 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
                   </div>
                 </div>
               )}
+
+              <div className="mt-10 pt-8 border-t border-[#E8B830]/15">
+                <h3 className="text-lg font-bold text-[#1A4FAD] mb-4">2026 cost guides</h3>
+                <ul className="grid sm:grid-cols-2 gap-2 text-sm text-[#1A4FAD]">
+                  {[
+                    ["/blog/how-much-do-braces-cost-ghana", "Braces cost in Ghana"],
+                    ["/blog/dental-clinic-price-list-ghana-2026", "Full dental price list"],
+                    ["/blog/how-much-does-teeth-whitening-cost-ghana", "Teeth whitening cost"],
+                    ["/blog/how-much-do-veneers-cost-ghana", "Veneers cost"],
+                    ["/blog/tooth-extraction-cost-ghana", "Tooth extraction cost"],
+                    ["/blog/how-much-do-dental-implants-cost-ghana", "Dental implant cost"]
+                  ].map(([href, label]) => (
+                    <li key={href}>
+                      <Link href={href} className="inline-flex items-center gap-1 hover:text-[#E8B830] transition-colors">
+                        <ArrowRight className="w-3 h-3 shrink-0" /> {label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </div>
 
             {/* Sidebar */}
@@ -324,7 +384,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
                   <div className="space-y-3">
                     <div className="flex items-center justify-between">
                       <span className="text-gray-500 text-sm">Author</span>
-                      <span className="text-[#1A4FAD] text-sm font-semibold">{post.author?.split(' ')[0] || 'Admin'}</span>
+                      <span className="text-[#1A4FAD] text-sm font-semibold">{post.author || 'New Vision Dental Clinic'}</span>
                     </div>
                     <div className="h-px bg-gray-200" />
                     <div className="flex items-center justify-between">

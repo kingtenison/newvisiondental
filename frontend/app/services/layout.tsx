@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Dental Treatments & Services in Accra, Ghana | New Vision Dental Clinic",
     description: "Comprehensive dental treatments across 3 modern clinics in Accra. Implants, whitening, braces, root canals & emergency care.",
-    url: "https://newvisiondentalclinic.com/services",
+    url: "https://www.newvisiondentalclinic.com/services",
     siteName: "New Vision Dental Clinic",
     locale: "en_GH",
     type: "website",
@@ -31,7 +31,7 @@ export const metadata: Metadata = {
     ],
   },
   alternates: {
-    canonical: "https://newvisiondentalclinic.com/services",
+    canonical: "https://www.newvisiondentalclinic.com/services",
   },
 };
 

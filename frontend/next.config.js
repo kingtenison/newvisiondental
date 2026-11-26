@@ -49,6 +49,11 @@ const nextConfig = {
         destination: 'https://newvisiondental.dentalkingsoftware.com/book/appointment',
         permanent: false,
       },
+      {
+        source: '/blog/importance-of-braces',
+        destination: '/blog/how-much-do-braces-cost-ghana',
+        permanent: true,
+      },
     ]
   },
 }

@@ -73,7 +73,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     openGraph: {
       title: `Best Dentist in ${location.name}, Accra | New Vision Dental Clinic`,
       description: `Visit New Vision Dental Clinic in ${location.name} at ${location.address}. High-end dental care, transparent pricing, and insurance accepted.`,
-      url: `https://newvisiondentalclinic.com/locations/${slug}`,
+      url: `https://www.newvisiondentalclinic.com/locations/${slug}`,
       siteName: 'New Vision Dental Clinic',
       locale: 'en_GH',
       type: 'website',
@@ -93,7 +93,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       images: [location.image],
     },
     alternates: {
-      canonical: `https://newvisiondentalclinic.com/locations/${slug}`,
+      canonical: `https://www.newvisiondentalclinic.com/locations/${slug}`,
     },
   };
 }
@@ -113,17 +113,17 @@ export default async function LocationPage({ params }: { params: Promise<{ slug:
   const structuredData = {
     "@context": "https://schema.org",
     "@type": ["Dentist", "DentalClinic", "LocalBusiness"],
-    "@id": `https://newvisiondentalclinic.com/locations/${slug}#clinic`,
+    "@id": `https://www.newvisiondentalclinic.com/locations/${slug}#clinic`,
     "name": `New Vision Dental Clinic — ${location.name}`,
     "description": location.description,
-    "url": `https://newvisiondentalclinic.com/locations/${slug}`,
-    "image": `https://newvisiondentalclinic.com${location.image}`,
+    "url": `https://www.newvisiondentalclinic.com/locations/${slug}`,
+    "image": `https://www.newvisiondentalclinic.com${location.image}`,
     "telephone": `+233${location.phone.replace(/^0/, "")}`,
-    "priceRange": "GHS 100 - GHS 5,000",
+    "priceRange": "GHS 100 - GHS 20,000",
     "currenciesAccepted": "GHS",
     "paymentAccepted": "Cash, Credit Card, Visa, Mastercard, Mobile Money, Insurance",
     "parentOrganization": {
-      "@id": "https://newvisiondentalclinic.com/#organization"
+      "@id": "https://www.newvisiondentalclinic.com/#organization"
     },
     "address": {
       "@type": "PostalAddress",
@@ -167,19 +167,19 @@ export default async function LocationPage({ params }: { params: Promise<{ slug:
         "@type": "ListItem",
         "position": 1,
         "name": "Home",
-        "item": "https://newvisiondentalclinic.com"
+        "item": "https://www.newvisiondentalclinic.com"
       },
       {
         "@type": "ListItem",
         "position": 2,
         "name": "Locations",
-        "item": "https://newvisiondentalclinic.com/locations"
+        "item": "https://www.newvisiondentalclinic.com/locations"
       },
       {
         "@type": "ListItem",
         "position": 3,
         "name": location.name,
-        "item": `https://newvisiondentalclinic.com/locations/${slug}`
+        "item": `https://www.newvisiondentalclinic.com/locations/${slug}`
       }
     ]
   };
@@ -217,7 +217,7 @@ export default async function LocationPage({ params }: { params: Promise<{ slug:
         "name": `How can I book an appointment at ${location.name}?`,
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": `You can book online at https://newvisiondentalclinic.com/book or call our ${location.name} clinic directly on ${location.phone}.`
+          "text": `You can book online at https://www.newvisiondentalclinic.com/book or call our ${location.name} clinic directly on ${location.phone}.`
         }
       }
     ]

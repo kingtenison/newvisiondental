@@ -15,13 +15,13 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Frequently Asked Questions (FAQs) | New Vision Dental Clinic Accra",
     description: "Everything you need to know about dental care, pricing, insurance, and booking across our 3 Accra clinics.",
-    url: "https://newvisiondentalclinic.com/faq",
+    url: "https://www.newvisiondentalclinic.com/faq",
     siteName: "New Vision Dental Clinic",
     locale: "en_GH",
     type: "website",
   },
   alternates: {
-    canonical: "https://newvisiondentalclinic.com/faq",
+    canonical: "https://www.newvisiondentalclinic.com/faq",
   },
 };
 
