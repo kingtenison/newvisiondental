@@ -27,8 +27,26 @@ async function getBlogPost(slug: string) {
   return data[0] || null;
 }
 
+// Fetch a few related guides for internal linking
+async function getRelatedPosts(currentSlug: string) {
+  const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+
+  const response = await fetch(`${supabaseUrl}/rest/v1/blogs?select=slug,title,excerpt&status=eq.published&order=published_at.desc&limit=8`, {
+    headers: {
+      'apikey': supabaseAnonKey || '',
+      'Authorization': `Bearer ${supabaseAnonKey || ''}`
+    },
+    cache: 'no-store'
+  });
+
+  if (!response.ok) return [];
+  const data = await response.json();
+  return data.filter((post: { slug: string }) => post.slug !== currentSlug).slice(0, 3);
+}
+
 // Update view count
-async function incrementViewCount(id: string) {
+async function incrementViewCount(id: string, currentViews: number = 0) {
   const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
   
@@ -40,7 +58,7 @@ async function incrementViewCount(id: string) {
       'Content-Type': 'application/json'
     },
     body: JSON.stringify({
-      views: 0
+      views: currentViews + 1
     })
   });
 }
@@ -49,6 +67,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const post = await getBlogPost(slug);
   if (!post) return { title: "Post Not Found" };
+  const postImage = post.image_url || post.featured_image || "/images/hero/hero-1.jpg";
   return {
     title: post.title,
     description: post.excerpt || `Read about ${post.title} at New Vision Dental Clinic.`,
@@ -57,7 +76,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       description: post.excerpt || `Read about ${post.title}.`,
       type: "article",
       publishedTime: post.published_at,
-      images: post.image_url ? [{ url: post.image_url }] : [],
+      images: [{ url: postImage }],
     },
     alternates: {
       canonical: `https://newvisiondentalclinic.com/blog/${slug}`,
@@ -73,7 +92,32 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
     notFound();
   }
   
-  await incrementViewCount(post.id);
+  await incrementViewCount(post.id, post.views || 0);
+
+  const relatedPosts = await getRelatedPosts(slug);
+
+  const postImage = post.image_url || post.featured_image || "/images/hero/hero-1.jpg";
+  const postImageUrl = postImage.startsWith("http") ? postImage : `https://newvisiondentalclinic.com${postImage}`;
+
+  // FAQs written with class="faq-q" / class="faq-a" become FAQPage schema automatically.
+  const faqMatches = Array.from(
+    (post.content || "").matchAll(/<h3 class="faq-q">([\s\S]*?)<\/h3>\s*<p class="faq-a">([\s\S]*?)<\/p>/g)
+  ) as RegExpMatchArray[];
+  const faqPairs = faqMatches.map((match) => ({
+    question: match[1].replace(/<[^>]+>/g, "").replace(/&apos;/g, "'").replace(/&amp;/g, "&").trim(),
+    answer: match[2].replace(/<[^>]+>/g, "").replace(/&apos;/g, "'").replace(/&amp;/g, "&").trim(),
+  }));
+
+  const faqSchema = faqPairs.length > 0 ? {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "@id": `https://newvisiondentalclinic.com/blog/${slug}#faq`,
+    "mainEntity": faqPairs.map(({ question, answer }) => ({
+      "@type": "Question",
+      "name": question,
+      "acceptedAnswer": { "@type": "Answer", "text": answer }
+    }))
+  } : null;
 
   const articleSchema = {
     "@context": "https://schema.org",
@@ -81,7 +125,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
     "@id": `https://newvisiondentalclinic.com/blog/${slug}#article`,
     "headline": post.title,
     "description": post.excerpt || post.title,
-    "image": post.image_url ? [post.image_url] : ["https://newvisiondentalclinic.com/images/hero/hero-1.jpg"],
+    "image": [postImageUrl],
     "datePublished": post.published_at || new Date().toISOString(),
     "dateModified": post.updated_at || post.published_at || new Date().toISOString(),
     "author": {
@@ -119,6 +163,12 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
+      {faqSchema && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+        />
+      )}
       <div className="min-h-screen bg-[#F2F4F8] pt-[72px] md:pt-20 overflow-x-hidden">
 
       {/* Hero Section — blue gradient */}
@@ -241,6 +291,28 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
                   </a>
                 </div>
               </div>
+
+              {relatedPosts.length > 0 && (
+                <div className="mt-10 pt-8 border-t border-[#E8B830]/15">
+                  <h3 className="text-lg font-bold text-[#1A4FAD] mb-4">Related guides</h3>
+                  <div className="grid sm:grid-cols-3 gap-4">
+                    {relatedPosts.map((related: { slug: string; title: string; excerpt?: string }) => (
+                      <Link
+                        key={related.slug}
+                        href={`/blog/${related.slug}`}
+                        className="group block bg-white rounded-xl border border-[#E8B830]/15 p-4 hover:border-[#E8B830]/40 hover:shadow-md transition-all"
+                      >
+                        <span className="line-clamp-2 text-sm font-semibold text-[#1A4FAD] group-hover:text-[#E8B830] transition-colors">
+                          {related.title}
+                        </span>
+                        <span className="mt-2 inline-flex items-center gap-1 text-xs text-gray-500">
+                          Read guide <ArrowRight className="w-3 h-3" />
+                        </span>
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              )}
             </div>
 
             {/* Sidebar */}
