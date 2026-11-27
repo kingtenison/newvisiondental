@@ -798,13 +798,35 @@ div[class*="elfsight"] {
   .article-content h2::before { top: 1.9rem; }
 
   .article-content table {
-    display: block;
-    overflow-x: auto;
-    white-space: nowrap;
+    display: table;
+    white-space: normal;
+    font-size: 0.82rem;
+  }
+
+  .article-content thead th,
+  .article-content tbody td {
+    padding: 0.7rem 0.7rem;
   }
 
   .article-content h3.faq-q,
   .article-content h3.faq-q + p.faq-a {
     padding-left: 2.9rem;
+  }
+}
+
+/* Legal pages reuse the article typography, but without the lead-paragraph treatment */
+.article-content.legal-section > p:first-of-type {
+  font-size: inherit;
+  line-height: inherit;
+  color: inherit;
+}
+
+.article-content.legal-section h2 {
+  font-size: 1.45rem;
+}
+
+@media (max-width: 640px) {
+  .article-content.legal-section h2 {
+    font-size: 1.3rem;
   }
 }

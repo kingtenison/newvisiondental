@@ -14,6 +14,7 @@ export async function GET() {
     { path: '/faq', priority: '0.85', changefreq: 'weekly', lastmod: currentDate },
     { path: '/blog', priority: '0.8', changefreq: 'daily', lastmod: currentDate },
     { path: '/gallery', priority: '0.6', changefreq: 'monthly', lastmod: currentDate },
+    { path: '/privacy-policy', priority: '0.3', changefreq: 'yearly', lastmod: currentDate },
   ];
 
   const serviceSlugs = [

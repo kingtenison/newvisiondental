@@ -353,7 +353,7 @@ export function Footer() {
         {/* Bottom Bar */}
         <div className="pt-4 border-t border-white/10">
           <div className="flex flex-col md:flex-row items-center justify-between gap-2">
-            <Link href="/contact" className="text-white/30 hover:text-[#00C8E8] text-xs transition-colors py-2">
+            <Link href="/privacy-policy" className="text-white/30 hover:text-[#00C8E8] text-xs transition-colors py-2">
               Privacy Policy
             </Link>
             <Link href="/contact" className="text-white/30 hover:text-[#00C8E8] text-xs transition-colors py-2">
