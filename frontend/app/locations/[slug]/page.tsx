@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { BOOKING_URL } from "@/app/lib/constants/booking";
 import { MapPin, Phone, ChevronRight, Calendar, Award, Users, ArrowLeft, Sparkles, Navigation, HelpCircle, CheckCircle2 } from "lucide-react";
 import { FadeIn } from "@/app/components/animations/FadeIn";
+import CostGuides from "@/app/components/sections/CostGuides";
 import Image from "next/image";
 
 const locations = [
@@ -475,6 +476,9 @@ export default async function LocationPage({ params }: { params: Promise<{ slug:
             </FadeIn>
           </div>
         </section>
+
+        {/* Treatment cost guides — internal links from high-intent location pages */}
+        <CostGuides compact />
 
         {/* CTA */}
         <section className="relative w-full overflow-hidden">

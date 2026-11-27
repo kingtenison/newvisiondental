@@ -6,6 +6,7 @@ import { motion } from "framer-motion";
 import { Calendar, User, Clock, ArrowLeft, ArrowRight, Eye, BookOpen, Sparkles, Heart, Share2 } from "lucide-react";
 import { sanitizeHtml } from "@/app/lib/sanitize";
 import { howToSteps } from "@/app/lib/constants/how-to-steps";
+import { COST_GUIDES } from "@/app/lib/constants/cost-guides";
 
 // Fetch blog post by slug
 async function getBlogPost(slug: string) {
@@ -357,17 +358,10 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
               <div className="mt-10 pt-8 border-t border-[#E8B830]/15">
                 <h3 className="text-lg font-bold text-[#1A4FAD] mb-4">2026 cost guides</h3>
                 <ul className="grid sm:grid-cols-2 gap-2 text-sm text-[#1A4FAD]">
-                  {[
-                    ["/blog/how-much-do-braces-cost-ghana", "Braces cost in Ghana"],
-                    ["/blog/dental-clinic-price-list-ghana-2026", "Full dental price list"],
-                    ["/blog/how-much-does-teeth-whitening-cost-ghana", "Teeth whitening cost"],
-                    ["/blog/how-much-do-veneers-cost-ghana", "Veneers cost"],
-                    ["/blog/tooth-extraction-cost-ghana", "Tooth extraction cost"],
-                    ["/blog/how-much-do-dental-implants-cost-ghana", "Dental implant cost"]
-                  ].map(([href, label]) => (
-                    <li key={href}>
-                      <Link href={href} className="inline-flex items-center gap-1 hover:text-[#E8B830] transition-colors">
-                        <ArrowRight className="w-3 h-3 shrink-0" /> {label}
+                  {COST_GUIDES.map((guide) => (
+                    <li key={guide.href}>
+                      <Link href={guide.href} className="inline-flex items-center gap-1 hover:text-[#E8B830] transition-colors">
+                        <ArrowRight className="w-3 h-3 shrink-0" /> {guide.short}
                       </Link>
                     </li>
                   ))}

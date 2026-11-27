@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import EditorialHero from './components/sections/EditorialHero'
 import EnhancedWhyChooseUs from './components/sections/EnhancedWhyChooseUs'
 import ServicesPreview from './components/sections/ServicesPreview'
+import CostGuides from './components/sections/CostGuides'
 import PatientReviews from './components/sections/PatientReviews'
 import OurLocations from './components/sections/OurLocations'
 import ContactFormSection from './components/sections/ContactFormSection'
@@ -59,7 +60,9 @@ export default function Home() {
       <EnhancedWhyChooseUs />
       
       <ServicesPreview />
-      
+
+      <CostGuides compact />
+
       <InsurancePartners />
       
       <PatientReviews />

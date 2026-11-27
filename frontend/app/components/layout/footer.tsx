@@ -14,6 +14,7 @@ import {
   Calendar
 } from "lucide-react"
 import { BOOKING_URL } from "@/app/lib/constants/booking"
+import { COST_GUIDES } from "@/app/lib/constants/cost-guides"
 
 // Custom TikTok Icon component with official brand design
 const TikTokIcon = ({ className }: { className?: string }) => (
@@ -328,6 +329,25 @@ export function Footer() {
               &copy; 2026 New Vision Dental Clinic. All rights reserved.
             </p>
           </div>
+        </div>
+
+        {/* Cost guides — sitewide internal links to the 2026 cost content */}
+        <div className="pt-6 border-t border-white/10 mb-4">
+          <h3 className="text-white/70 font-semibold text-xs tracking-wider uppercase mb-3">
+            Treatment cost guides 2026
+          </h3>
+          <ul className="flex flex-wrap gap-x-5 gap-y-2">
+            {COST_GUIDES.map((guide) => (
+              <li key={guide.href}>
+                <Link
+                  href={guide.href}
+                  className="text-white/40 hover:text-[#00C8E8] transition-colors text-xs py-1"
+                >
+                  {guide.short}
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
 
         {/* Bottom Bar */}
