@@ -435,3 +435,376 @@ div[class*="elfsight"] {
   outline: none !important;
   box-shadow: none !important;
 }
+
+/* ============================================================
+   ARTICLE / BLOG BODY TYPOGRAPHY
+   Mirrors the services page content design: blue headings with
+   cyan accent bars, relaxed body copy, rounded media, styled
+   tables, lists and FAQ cards.
+   ============================================================ */
+
+.article-content {
+  color: #4B5563;
+  font-size: 1.0625rem;
+  line-height: 1.85;
+  overflow-wrap: break-word;
+}
+
+.article-content > *:first-child { margin-top: 0 !important; }
+.article-content > *:last-child { margin-bottom: 0 !important; }
+
+/* Intro paragraph reads as a lead */
+.article-content > p:first-of-type {
+  font-size: 1.15rem;
+  line-height: 1.85;
+  color: #374151;
+}
+
+.article-content p {
+  margin: 0 0 1.35rem;
+}
+
+/* Headings */
+.article-content h1,
+.article-content h2,
+.article-content h3,
+.article-content h4,
+.article-content h5,
+.article-content h6 {
+  color: #1A4FAD;
+  font-family: 'Urbanist', 'Nunito', sans-serif;
+  font-weight: 700;
+  line-height: 1.25;
+  scroll-margin-top: 7rem;
+}
+
+.article-content h2 {
+  position: relative;
+  margin: 3rem 0 1.25rem;
+  padding: 2rem 0 0 1.25rem;
+  border-top: 1px solid rgba(26, 79, 173, 0.09);
+  font-size: 1.7rem;
+  letter-spacing: -0.01em;
+}
+
+.article-content h2::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 2.15rem;
+  bottom: 0.15rem;
+  width: 6px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #00C8E8 0%, #1A4FAD 100%);
+}
+
+.article-content h2:first-child {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+
+.article-content h2:first-child::before { top: 0.15rem; }
+
+.article-content h3 {
+  margin: 2rem 0 0.85rem;
+  font-size: 1.28rem;
+}
+
+.article-content h4 {
+  margin: 1.75rem 0 0.65rem;
+  font-size: 1.1rem;
+  color: #0D2A60;
+}
+
+.article-content h5,
+.article-content h6 {
+  margin: 1.5rem 0 0.5rem;
+  font-size: 1rem;
+  color: #0D2A60;
+}
+
+/* Inline text */
+.article-content strong,
+.article-content b {
+  color: #0F2C5C;
+  font-weight: 700;
+}
+
+.article-content em,
+.article-content i { color: #374151; }
+
+.article-content a {
+  color: #1A4FAD;
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: rgba(26, 79, 173, 0.28);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  transition: color 0.2s ease, text-decoration-color 0.2s ease;
+}
+
+.article-content a:hover {
+  color: #B07820;
+  text-decoration-color: #E8B830;
+}
+
+/* Lists */
+.article-content ul,
+.article-content ol {
+  margin: 0 0 1.5rem;
+  padding-left: 0;
+  list-style: none;
+}
+
+.article-content li {
+  position: relative;
+  margin: 0 0 0.75rem;
+  padding-left: 1.7rem;
+}
+
+.article-content li:last-child { margin-bottom: 0; }
+
+.article-content ul > li::before {
+  content: "";
+  position: absolute;
+  left: 0.15rem;
+  top: 0.68em;
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: #00C8E8;
+  box-shadow: 0 0 0 3px rgba(0, 200, 232, 0.12);
+}
+
+.article-content ol {
+  counter-reset: article-counter;
+}
+
+.article-content ol > li {
+  counter-increment: article-counter;
+  padding-left: 2.4rem;
+}
+
+.article-content ol > li::before {
+  content: counter(article-counter);
+  position: absolute;
+  left: 0;
+  top: 0.2em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.55rem;
+  height: 1.55rem;
+  border-radius: 999px;
+  background: #1A4FAD;
+  color: #fff;
+  font-family: 'UrbanistNumbers', 'Urbanist', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+/* Nested lists */
+.article-content li > ul,
+.article-content li > ol {
+  margin-top: 0.75rem;
+  margin-bottom: 0.5rem;
+}
+
+/* Media */
+.article-content img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 1rem;
+  box-shadow: 0 16px 40px rgba(15, 44, 92, 0.12);
+}
+
+.article-content figure {
+  margin: 2rem 0;
+}
+
+.article-content figure img { margin: 0; }
+
+.article-content figcaption {
+  margin-top: 0.75rem;
+  color: #6B7280;
+  font-size: 0.85rem;
+  line-height: 1.6;
+  text-align: center;
+}
+
+.article-content iframe,
+.article-content video {
+  width: 100%;
+  max-width: 100%;
+  border: 0;
+  border-radius: 1rem;
+  box-shadow: 0 16px 40px rgba(15, 44, 92, 0.12);
+}
+
+/* Tables */
+.article-content table {
+  width: 100%;
+  margin: 2rem 0;
+  border-collapse: separate;
+  border-spacing: 0;
+  border: 1px solid #E3E9F4;
+  border-radius: 1rem;
+  overflow: hidden;
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.article-content thead th {
+  padding: 0.95rem 1.1rem;
+  background: #1A4FAD;
+  color: #fff;
+  font-weight: 600;
+  text-align: left;
+  vertical-align: top;
+}
+
+.article-content tbody td {
+  padding: 0.9rem 1.1rem;
+  border-top: 1px solid #E9EEF7;
+  color: #4B5563;
+  vertical-align: top;
+}
+
+.article-content tbody tr:nth-child(even) { background: #F6F9FD; }
+.article-content tbody tr:hover { background: #EEF4FC; }
+
+/* Quotes & dividers */
+.article-content blockquote {
+  margin: 2rem 0;
+  padding: 1.25rem 1.5rem;
+  border-left: 4px solid #E8B830;
+  border-radius: 0 1rem 1rem 0;
+  background: linear-gradient(135deg, rgba(232, 184, 48, 0.08), rgba(0, 200, 232, 0.05));
+  color: #334155;
+}
+
+.article-content blockquote p:last-child { margin-bottom: 0; }
+
+.article-content hr {
+  margin: 2.5rem 0;
+  border: 0;
+  border-top: 1px solid rgba(26, 79, 173, 0.12);
+}
+
+/* Code */
+.article-content code {
+  padding: 0.15rem 0.4rem;
+  border-radius: 0.4rem;
+  background: #EEF4FC;
+  color: #0D2A60;
+  font-size: 0.9em;
+}
+
+.article-content pre {
+  margin: 1.5rem 0;
+  padding: 1.25rem;
+  overflow-x: auto;
+  border-radius: 1rem;
+  background: #0D2A60;
+  color: #E2E8F0;
+}
+
+.article-content pre code {
+  padding: 0;
+  background: transparent;
+  color: inherit;
+}
+
+/* FAQ cards (h3.faq-q + p.faq-a authored in Supabase) */
+.article-content h3.faq-q {
+  position: relative;
+  margin: 1.75rem 0 0;
+  padding: 1.15rem 1.25rem 1.15rem 3.25rem;
+  border: 1px solid rgba(26, 79, 173, 0.12);
+  border-bottom: 0;
+  border-radius: 1rem 1rem 0 0;
+  background: linear-gradient(135deg, rgba(26, 79, 173, 0.06), rgba(0, 200, 232, 0.06));
+  color: #1A4FAD;
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.article-content h3.faq-q::before {
+  content: "Q";
+  position: absolute;
+  left: 1.1rem;
+  top: 1.05rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.45rem;
+  height: 1.45rem;
+  border-radius: 999px;
+  background: #E8B830;
+  color: #1a0a10;
+  font-family: 'UrbanistNumbers', 'Urbanist', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.article-content h3.faq-q + p.faq-a {
+  position: relative;
+  margin: 0 0 0.85rem;
+  padding: 1.15rem 1.25rem 1.15rem 3.25rem;
+  border: 1px solid rgba(26, 79, 173, 0.12);
+  border-radius: 0 0 1rem 1rem;
+  background: #fff;
+  color: #4B5563;
+  font-size: 1rem;
+  line-height: 1.8;
+}
+
+.article-content h3.faq-q + p.faq-a::before {
+  content: "A";
+  position: absolute;
+  left: 1.1rem;
+  top: 1.15rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.45rem;
+  height: 1.45rem;
+  border-radius: 999px;
+  background: #00C8E8;
+  color: #fff;
+  font-family: 'UrbanistNumbers', 'Urbanist', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+/* Keep long tables readable on small screens */
+@media (max-width: 640px) {
+  .article-content {
+    font-size: 1rem;
+    line-height: 1.8;
+  }
+
+  .article-content h2 {
+    margin-top: 2.5rem;
+    padding-top: 1.75rem;
+    font-size: 1.42rem;
+  }
+
+  .article-content h2::before { top: 1.9rem; }
+
+  .article-content table {
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+
+  .article-content h3.faq-q,
+  .article-content h3.faq-q + p.faq-a {
+    padding-left: 2.9rem;
+  }
+}

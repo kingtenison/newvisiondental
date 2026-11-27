@@ -294,10 +294,12 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
 
             {/* Main Content */}
             <div className="lg:col-span-3">
-              <div 
-                className="prose prose-lg max-w-none prose-headings:text-[#1A4FAD] prose-a:text-[#1A4FAD] prose-a:no-underline hover:prose-a:text-[#E8B830] prose-strong:text-[#1A4FAD] prose-img:rounded-xl prose-img:shadow-lg"
-                dangerouslySetInnerHTML={{ __html: sanitizeHtml(post.content) }}
-              />
+              <article className="relative bg-white rounded-[1.75rem] md:rounded-[2rem] border border-gray-100 shadow-xl shadow-black/5 p-6 sm:p-8 md:p-10 lg:p-12 overflow-hidden">
+                <div
+                  className="article-content"
+                  dangerouslySetInnerHTML={{ __html: sanitizeHtml(post.content) }}
+                />
+              </article>
 
               {/* Share Section */}
               <div className="mt-12 pt-8 border-t border-[#E8B830]/15">
