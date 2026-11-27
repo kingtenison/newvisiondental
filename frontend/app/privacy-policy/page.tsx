@@ -46,7 +46,6 @@ const TOC_ITEMS = [
   { id: "how-we-collect", label: "How we collect it" },
   { id: "how-we-use", label: "How we use it" },
   { id: "legal-bases", label: "Our legal bases" },
-  { id: "sharing", label: "When we share information" },
   { id: "international-transfers", label: "International transfers" },
   { id: "retention", label: "How long we keep it" },
   { id: "security", label: "How we protect it" },
@@ -411,57 +410,9 @@ export default function PrivacyPolicyPage() {
               </p>
             </Section>
 
-            <Section id="sharing" title="7. When we share information">
-              <p>
-                We do not sell or rent your personal information. We share it only
-                where necessary, with:
-              </p>
-              <ul>
-                <li>
-                  <strong>Technology providers</strong> who help us run the
-                  website and services, including Supabase (database and patient
-                  accounts), Vercel (hosting and analytics), Cloudinary (image
-                  hosting), Google (analytics, maps and fonts), Elfsight (reviews
-                  widget), DentalTalk (online booking) and Oasis (practice
-                  management).
-                </li>
-                <li>
-                  <strong>Dental professionals and laboratories</strong> involved
-                  in your care, on a need-to-know basis.
-                </li>
-                <li>
-                  <strong>Referring dentists and specialists</strong> where you
-                  have asked us to share information or where it is necessary for
-                  your care.
-                </li>
-                <li>
-                  <strong>Insurers, employers or schemes</strong> only where you
-                  have asked us to bill them or have given consent.
-                </li>
-                <li>
-                  <strong>Professional advisers and insurers</strong> such as
-                  lawyers, auditors and indemnity insurers, subject to
-                  confidentiality.
-                </li>
-                <li>
-                  <strong>Regulators, courts and authorities</strong> where
-                  required by law, a court order or a lawful request, or to
-                  protect someone&rsquo;s safety.
-                </li>
-                <li>
-                  <strong>A successor organisation</strong> if our practice is
-                  merged, acquired or reorganised, with appropriate safeguards.
-                </li>
-              </ul>
-              <p>
-                Service providers act on our instructions and are required to keep
-                information confidential and secure.
-              </p>
-            </Section>
-
             <Section
               id="international-transfers"
-              title="8. International transfers"
+              title="7. International transfers"
             >
               <p>
                 Some of our service providers may store or process information
@@ -473,7 +424,7 @@ export default function PrivacyPolicyPage() {
               </p>
             </Section>
 
-            <Section id="retention" title="9. How long we keep information">
+            <Section id="retention" title="8. How long we keep information">
               <p>We keep personal information only for as long as we need it:</p>
               <ul>
                 <li>
@@ -510,7 +461,7 @@ export default function PrivacyPolicyPage() {
               </p>
             </Section>
 
-            <Section id="security" title="10. How we protect information">
+            <Section id="security" title="9. How we protect information">
               <p>
                 We use appropriate technical and organisational measures to protect
                 personal information, including encrypted connections (HTTPS),
@@ -525,7 +476,7 @@ export default function PrivacyPolicyPage() {
               </p>
             </Section>
 
-            <Section id="your-rights" title="11. Your rights">
+            <Section id="your-rights" title="10. Your rights">
               <p>
                 Subject to applicable law and our professional record-keeping
                 obligations, you have the right to:
@@ -567,7 +518,7 @@ export default function PrivacyPolicyPage() {
               </p>
             </Section>
 
-            <Section id="children" title="12. Children and family accounts">
+            <Section id="children" title="11. Children and family accounts">
               <p>
                 We provide dental care to children with the consent of a parent or
                 guardian. A parent or guardian should manage appointments and
@@ -578,7 +529,7 @@ export default function PrivacyPolicyPage() {
               </p>
             </Section>
 
-            <Section id="marketing" title="13. Marketing and messages">
+            <Section id="marketing" title="12. Marketing and messages">
               <p>
                 Appointment confirmations, reminders and service messages are part
                 of your care and are not marketing. We send marketing messages only
@@ -589,7 +540,7 @@ export default function PrivacyPolicyPage() {
               </p>
             </Section>
 
-            <Section id="third-party-links" title="14. Third-party links and widgets">
+            <Section id="third-party-links" title="13. Third-party links and widgets">
               <p>
                 Our website links to and embeds services operated by other
                 companies, including our online booking system, Google Maps,
@@ -600,7 +551,7 @@ export default function PrivacyPolicyPage() {
               </p>
             </Section>
 
-            <Section id="changes" title="15. Changes to this policy">
+            <Section id="changes" title="14. Changes to this policy">
               <p>
                 We may update this policy from time to time to reflect changes in
                 our services, technology or legal obligations. We will post the
@@ -611,7 +562,7 @@ export default function PrivacyPolicyPage() {
               </p>
             </Section>
 
-            <Section id="contact-us" title="16. How to contact us">
+            <Section id="contact-us" title="15. How to contact us">
               <p>
                 For questions, requests or concerns about privacy, please contact
                 us:
